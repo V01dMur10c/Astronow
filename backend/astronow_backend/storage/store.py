@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,7 +16,12 @@ from ..schemas import ArchiveSummary, ChartArchive, SavedLocation, Settings, SCH
 
 def data_dir() -> Path:
     env = os.environ.get("ASTRONOW_DATA_DIR")
-    base = Path(env) if env else Path(__file__).resolve().parents[3] / "userdata"
+    if env:
+        base = Path(env)
+    elif getattr(sys, "frozen", False):
+        base = Path(sys.executable).resolve().parent / "userdata"   # exe 旁（便携式）
+    else:
+        base = Path(__file__).resolve().parents[3] / "userdata"
     (base / "charts").mkdir(parents=True, exist_ok=True)
     return base
 

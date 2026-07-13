@@ -2,23 +2,14 @@
 
 古典占星（卜卦为主）本地桌面应用。pywebview + React 前端，FastAPI + kerykeion 后端（AGPL-3.0）。
 
-## 快速开始
+## 快速开始（Windows）
 
-```powershell
-# 安装（依赖全部装在项目根：.venv/ 与 frontend/node_modules/）
-scripts\setup.ps1
+**双击 `build_exe.bat`** → 生成 `dist\AstroNow\AstroNow.exe`，双击即用。
+每次代码迭代后重新双击一次即可得到新的 exe。用户数据存在 exe 旁的 `userdata\`。
 
-# 开发模式（后端 8787 + 前端 5173，浏览器打开 http://localhost:5173）
-scripts\dev.ps1
+前提：本机装有 Python ≥ 3.10 与 Node ≥ 18（仅构建时用）。依赖与缓存全部落在项目目录内。
 
-# 测试
-scripts\test.ps1
-
-# 桌面窗口运行（需先 cd frontend && npm run build）
-.venv\Scripts\python.exe app\main.py
-```
-
-Linux/macOS 使用 `scripts/*.sh`。
+开发者辅助（可选）：`AstroNow.bat` 源码方式直接运行；`scripts/` 下有 dev/test 脚本（PowerShell 与 bash 两套）。
 
 ## 目录
 
@@ -27,9 +18,3 @@ Linux/macOS 使用 `scripts/*.sh`。
 - `app/main.py` 桌面入口（pywebview）
 - `docs/` 需求、架构、kerykeion 能力清单、开发日志
 - `userdata/` 运行期用户数据（配置/收藏地点/存档，gitignore）
-
-## git 初始化（首次）
-
-```bash
-git init && git add -A && git commit -m "feat: M1 skeleton — chart compute, dignities, archives, i18n"
-```
