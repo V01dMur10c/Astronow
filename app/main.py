@@ -100,7 +100,7 @@ def main() -> None:
                 f"<p>See log: {LOG_FILE}</p><pre style='white-space:pre-wrap'>{tail}</pre></body>")
         webview.create_window(title="AstroNow - Error", html=html, width=1000, height=700)
 
-    webview.start(debug=os.environ.get("ASTRONOW_DEBUG") == "1")
+    webview.start(debug=True)  # 诊断期临时开启，右键->检查
     _log("window closed")
 
 

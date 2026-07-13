@@ -5,13 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AstroNow</title>
     <script>
-      // 启动期错误可视化：JS 报错直接显示在窗口中（诊断打包环境问题）
-      window.addEventListener("error", function (e) {
-        showFatal((e.error && e.error.stack) || e.message || String(e));
-      });
-      window.addEventListener("unhandledrejection", function (e) {
-        showFatal("Unhandled rejection: " + ((e.reason && e.reason.stack) || e.reason));
-      });
+      // 启动期诊断：JS/资源错误与 React 未挂载都直接显示在窗口中
       function showFatal(msg) {
         var el = document.getElementById("fatal");
         if (!el) {
@@ -24,6 +18,26 @@
         }
         el.textContent += msg + "\n\n";
       }
+      window.addEventListener("error", function (e) {
+        if (e.target && (e.target.src || e.target.href)) {
+          showFatal("RESOURCE FAILED: " + (e.target.src || e.target.href));
+        } else {
+          showFatal((e.error && e.error.stack) || e.message || String(e));
+        }
+      }, true);
+      window.addEventListener("unhandledrejection", function (e) {
+        showFatal("Unhandled rejection: " + ((e.reason && e.reason.stack) || e.reason));
+      });
+      setTimeout(function () {
+        var root = document.getElementById("root");
+        if (root && root.childNodes.length === 0) {
+          showFatal("React did not mount within 4s.\nURL: " + location.href +
+                    "\nUA: " + navigator.userAgent);
+          fetch("/api/health").then(function (r) { return r.text(); })
+            .then(function (t) { showFatal("health: " + t); })
+            .catch(function (e) { showFatal("health fetch failed: " + e); });
+        }
+      }, 4000);
     </script>
   </head>
   <body>
