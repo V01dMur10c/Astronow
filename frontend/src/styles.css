@@ -1,0 +1,124 @@
+/* AstroNow 设计令牌：深色为默认，金/靛点缀，凸显古典专业感 */
+:root, [data-theme="dark"] {
+  --bg: #0f1115;
+  --bg-panel: #171a21;
+  --bg-elevated: #1e222c;
+  --border: #2a2f3a;
+  --text: #e8e6e0;
+  --text-dim: #9a9890;
+  --accent: #c9a227;        /* 古金 */
+  --accent-soft: #c9a22733;
+  --indigo: #6c7bd9;
+  --danger: #d96c6c;
+  --ok: #6cd98f;
+}
+[data-theme="light"] {
+  --bg: #f5f3ee;
+  --bg-panel: #ffffff;
+  --bg-elevated: #efece4;
+  --border: #d8d4c8;
+  --text: #26241f;
+  --text-dim: #6f6c62;
+  --accent: #a07d10;
+  --accent-soft: #a07d1022;
+  --indigo: #4656b8;
+  --danger: #b84646;
+  --ok: #2f9c5c;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 14px;
+}
+
+.app { display: flex; height: 100%; }
+
+/* 侧栏导航 */
+.sidebar {
+  width: 200px; flex-shrink: 0; padding: 16px 10px;
+  background: var(--bg-panel); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.sidebar .brand {
+  font-size: 17px; font-weight: 600; letter-spacing: 0.5px;
+  color: var(--accent); padding: 6px 10px 16px;
+}
+.nav-item {
+  padding: 9px 12px; border-radius: 8px; cursor: pointer;
+  color: var(--text-dim); border: none; background: none;
+  text-align: left; font-size: 14px; width: 100%;
+}
+.nav-item:hover { background: var(--bg-elevated); color: var(--text); }
+.nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+.main { flex: 1; overflow: auto; padding: 20px 24px; }
+
+/* 面板 */
+.panel {
+  background: var(--bg-panel); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px; margin-bottom: 16px;
+}
+.panel h3 {
+  margin: 0 0 12px; font-size: 13px; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--text-dim); font-weight: 600;
+}
+
+/* 表格 */
+table.data { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.data th, table.data td {
+  padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--border);
+}
+table.data th { color: var(--text-dim); font-weight: 500; font-size: 12px; }
+table.data tr:last-child td { border-bottom: none; }
+.glyph { font-size: 16px; margin-right: 6px; }
+.retro { color: var(--danger); font-weight: 600; }
+.score-pos { color: var(--ok); font-weight: 600; }
+.score-neg { color: var(--danger); font-weight: 600; }
+
+/* 控件 */
+input, select, textarea, button {
+  font: inherit; color: var(--text);
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 10px;
+}
+input:focus, select:focus, textarea:focus { outline: 1.5px solid var(--accent); }
+button { cursor: pointer; }
+button.primary {
+  background: var(--accent); color: #14120a; font-weight: 600; border: none;
+}
+button.primary:hover { filter: brightness(1.1); }
+button.ghost { background: none; }
+button.ghost:hover { background: var(--bg-elevated); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; gap: 8px; }
+.field label { display: block; font-size: 12px; color: var(--text-dim); margin-bottom: 4px; }
+
+/* 选项卡 */
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.tab {
+  padding: 7px 14px; background: none; border: none; border-bottom: 2px solid transparent;
+  border-radius: 0; color: var(--text-dim);
+}
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* 布局 */
+.chart-layout { display: grid; grid-template-columns: minmax(420px, 1fr) minmax(360px, 480px); gap: 16px; }
+.wheel-box svg { width: 100%; height: auto; }
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  font-size: 12px; background: var(--bg-elevated); color: var(--text-dim);
+}
+.badge.gold { background: var(--accent-soft); color: var(--accent); }
+.error-box { color: var(--danger); padding: 8px 0; white-space: pre-wrap; }
+.dim { color: var(--text-dim); }
+.list-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 12px; border-bottom: 1px solid var(--border);
+}
+.list-row:hover { background: var(--bg-elevated); }

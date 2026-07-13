@@ -1,0 +1,98 @@
+import { useTranslation } from "react-i18next";
+import { DateTimeInput } from "../components/input/DateTimeInput";
+import { LocationPicker } from "../components/input/LocationPicker";
+import { NotesPanel } from "../components/NotesPanel";
+import { QuerentFormPanel } from "../components/QuerentFormPanel";
+import {
+  AspectsTable, DignitiesTable, HousesTable, PositionsTable, ReceptionsTable,
+} from "../components/tables/ChartTables";
+import { useChartStore } from "../stores/chartStore";
+import { useSettingsStore } from "../stores/settingsStore";
+import { formatIsoShort } from "../utils/format";
+
+export function ChartPage() {
+  const { t, i18n } = useTranslation();
+  const { input, setInput, result, compute, loading, error, saveArchive, archiveId } = useChartStore();
+  const settings = useSettingsStore((s) => s.settings);
+  const display = settings?.display ?? {};
+
+  const onCompute = () => {
+    setInput({
+      svg_language: i18n.language.startsWith("zh") ? "CN" : "EN",
+      svg_theme: settings?.theme === "light" ? "light" : "dark",
+      house_system: input.house_system || settings?.house_system || "R",
+      point_set: settings?.point_set ?? "classical",
+    });
+    void compute();
+  };
+
+  return (
+    <div>
+      <div className="panel">
+        <div className="chart-layout">
+          <div className="col">
+            <div className="field">
+              <label>{t("chart.name")}</label>
+              <input value={input.name} onChange={(e) => setInput({ name: e.target.value })}
+                data-tour-id="input-chart-name" />
+            </div>
+            <DateTimeInput />
+          </div>
+          <LocationPicker />
+        </div>
+        <div className="row" style={{ marginTop: 12 }}>
+          <button className="primary" onClick={onCompute} disabled={loading} data-tour-id="btn-compute">
+            {loading ? t("common.loading") : t("chart.compute")}
+          </button>
+          <select value={input.house_system} onChange={(e) => setInput({ house_system: e.target.value })}
+            data-tour-id="select-house-system">
+            {["R", "P", "W", "K", "A", "C"].map((h) => <option key={h} value={h}>{t(`houseSystem.${h}`)}</option>)}
+          </select>
+          {result && (
+            <button className="ghost" onClick={() => void saveArchive()} data-tour-id="btn-save-archive">
+              {archiveId ? "✓ " : ""}{t("archive.save")}
+            </button>
+          )}
+        </div>
+        {error && <div className="error-box">{error}</div>}
+      </div>
+
+      {result && (
+        <div className="chart-layout">
+          <div>
+            <div className="panel wheel-box" data-tour-id="chart-wheel"
+              dangerouslySetInnerHTML={{ __html: result.svg }} />
+            <div className="panel">
+              <div className="row">
+                <span className="badge gold">{result.meta.is_day ? t("chart.dayChart") : t("chart.nightChart")}</span>
+                <span className="badge">{formatIsoShort(result.meta.local_iso)} ({result.meta.tz_str})</span>
+                {display.lunarPhase !== false && result.lunar_phase && (
+                  <span className="badge">{result.lunar_phase.emoji} {result.lunar_phase.name}</span>
+                )}
+              </div>
+            </div>
+            <QuerentFormPanel />
+            <NotesPanel />
+          </div>
+          <div>
+            {display.positions !== false && (
+              <div className="panel"><h3>{t("chart.positions")}</h3><PositionsTable r={result} /></div>
+            )}
+            {display.dignities !== false && (
+              <div className="panel"><h3>{t("chart.dignities")}</h3><DignitiesTable r={result} /></div>
+            )}
+            {display.houses !== false && (
+              <div className="panel"><h3>{t("chart.houses")}</h3><HousesTable r={result} /></div>
+            )}
+            {display.aspects !== false && (
+              <div className="panel"><h3>{t("chart.aspects")}</h3><AspectsTable r={result} /></div>
+            )}
+            {display.receptions && (
+              <div className="panel"><h3>{t("dignity.reception")}</h3><ReceptionsTable r={result} /></div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

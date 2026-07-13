@@ -1,0 +1,22 @@
+# 环境
+.venv/
+frontend/node_modules/
+.cache/
+
+# 构建产物
+frontend/dist/
+backend/**/*.egg-info/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 用户数据（运行期）
+userdata/
+
+# 参考仓库（不纳入版本管理，只作阅读参考）
+kerykeion-main/
+Morinus-Source-Codes-main/
+
+# 杂项
+.DS_Store
+Thumbs.db

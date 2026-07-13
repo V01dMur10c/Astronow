@@ -1,0 +1,32 @@
+[project]
+name = "astronow-backend"
+version = "0.1.0"
+description = "AstroNow classical astrology backend (FastAPI + kerykeion)"
+requires-python = ">=3.10"
+license = { text = "AGPL-3.0" }
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "kerykeion>=5.12",
+    "timezonefinder>=6.5",
+    "tzdata>=2024.1",
+    "python-dateutil>=2.9",
+    "pydantic>=2.5",
+    "pywebview>=5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["astronow_backend*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
