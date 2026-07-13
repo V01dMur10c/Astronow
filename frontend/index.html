@@ -4,6 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AstroNow</title>
+    <script>
+      // 启动期错误可视化：JS 报错直接显示在窗口中（诊断打包环境问题）
+      window.addEventListener("error", function (e) {
+        showFatal((e.error && e.error.stack) || e.message || String(e));
+      });
+      window.addEventListener("unhandledrejection", function (e) {
+        showFatal("Unhandled rejection: " + ((e.reason && e.reason.stack) || e.reason));
+      });
+      function showFatal(msg) {
+        var el = document.getElementById("fatal");
+        if (!el) {
+          el = document.createElement("pre");
+          el.id = "fatal";
+          el.style.cssText =
+            "position:fixed;inset:12px;overflow:auto;background:#2a0f0f;color:#ffb0b0;" +
+            "padding:14px;border-radius:8px;font-size:12px;z-index:99999;white-space:pre-wrap";
+          document.body.appendChild(el);
+        }
+        el.textContent += msg + "\n\n";
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

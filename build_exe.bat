@@ -56,6 +56,7 @@ echo [3/4] PyInstaller (takes a while)...
     --name AstroNow ^
     --paths backend ^
     --add-data "frontend\dist;frontend_dist" ^
+    --add-data "backend\astronow_backend\data;astronow_backend\data" ^
     --collect-data kerykeion ^
     --collect-data timezonefinder ^
     --collect-data tzdata ^
