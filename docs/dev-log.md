@@ -60,3 +60,25 @@
 - 地图选点三选项卡（百度默认；谷歌受限是否换 Leaflet+OSM 待定）
 - 存档搜索/另存为；userdata 移出 dist 防重打包丢失
 - 盘轮上笔记标记；宫主星飞星链（卜卦定象辅助）
+
+
+## 2026-07-14 会话2：PDF 整合 + M3 第一批
+
+### PDF 整合（40fa6bf → 9996e4d）
+- horary_refs.json 完整结构：source / houses(12宫征象+辨析+身体+页码) / planets(七政) /
+  turning(转宫规则) / guides(11类问题判法清单) / timing(应期)
+- 前端入口：宫头表行内展开、"参考"页五选项卡(宫位/行星/问题指南/应期/转宫计算器，可搜索)、
+  问占表单类别联动判法指南（类别扩至12项：+怀孕/房产/真伪）
+- 全部为原书要点的条目化归纳并注明译本页码；书 PDF 不入库；商用需换公版来源或授权
+
+### M3-1（aaf8b1b）
+- A4 报告导出：前端 buildReportHtml 生成独立打印页（盘图+全表+表单+笔记，XSS转义），
+  POST /api/report/open 落盘 userdata/reports/ 并 webbrowser.open —— 浏览器 Ctrl+P 即 PDF，零重依赖
+- 存档搜索（标题/姓名/类别）+ 另存为新档
+- build_exe.bat 在 PyInstaller 前备份 dist\AstroNow\userdata、构建后还原（修重打包丢档）
+- 测试基线：后端 111、前端 11、tsc 0
+
+### M3 剩余（下一批）
+- 地图选点三选项卡（Leaflet+OSM 免 key 方案 or 百度/高德 key 配置）
+- 盘轮 SVG 笔记标记；选择性导出开关（F6 完整版）
+- 教程系统实装（TourProvider 已预留）；打包分发（图标/版本号/安装包）
