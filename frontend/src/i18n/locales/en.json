@@ -215,5 +215,15 @@
   "report.export": "Export Report",
   "report.print": "Print / Save as PDF",
   "archive.saveAs": "Save as New",
-  "archive.search": "Search archives (title/name/category)"
+  "archive.search": "Search archives (title/name/category)",
+  "input.mapHint": "Click the map to pick a location; coordinates & timezone auto-fill (tiles need internet)",
+  "report.generate": "Generate",
+  "report.opt.wheel": "Chart Wheel",
+  "report.opt.positions": "Positions",
+  "report.opt.dignities": "Essential Dignities",
+  "report.opt.houses": "House Cusps",
+  "report.opt.aspects": "Aspects",
+  "report.opt.form": "Horary Details",
+  "report.opt.notes": "Notes",
+  "report.opt.considerations": "Considerations"
 }

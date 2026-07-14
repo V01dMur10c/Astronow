@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api, type City, type SavedLocation } from "../../api/client";
 import { useChartStore } from "../../stores/chartStore";
+import { MapPicker } from "./MapPicker";
 
 type Tab = "city" | "coords" | "map";
 
@@ -90,7 +91,16 @@ export function LocationPicker() {
         </div>
       )}
 
-      {tab === "map" && <div className="dim" style={{ padding: 12 }}>{t("input.mapPlaceholder")}</div>}
+      {tab === "map" && (
+        <div className="col">
+          <MapPicker lat={input.lat} lng={input.lng}
+            onPick={(la, ln) => {
+              setInput({ lat: la, lng: ln });
+              void api.tzAt(la, ln).then((r) => r.tz_str && setInput({ tz_str: r.tz_str })).catch(() => undefined);
+            }} />
+          <div className="dim" style={{ fontSize: 12 }}>{t("input.mapHint")}</div>
+        </div>
+      )}
 
       <div className="row">
         <span className="badge">{input.lat.toFixed(4)}, {input.lng.toFixed(4)}</span>

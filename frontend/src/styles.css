@@ -236,3 +236,12 @@ button:disabled { opacity: .6; cursor: wait; }
 /* ---------- 判法指南列表 ---------- */
 .guide-list { margin: 4px 0 0; padding-left: 20px; font-size: 13px; line-height: 1.65; }
 .guide-list li { margin-bottom: 5px; }
+
+/* ---------- 地图选点 / 导出选项 ---------- */
+.map-box { height: 300px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+.map-pin { font-size: 20px; line-height: 1; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+.export-opts {
+  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+  margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--border);
+  border-radius: 10px; animation: fadeUp .25s ease both; font-size: 13px;
+}

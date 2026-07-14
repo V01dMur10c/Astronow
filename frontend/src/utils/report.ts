@@ -4,6 +4,16 @@ import { ASPECT_GLYPHS, PLANET_GLYPHS, SIGN_GLYPHS, formatIsoShort, formatSignDe
 
 type T = (key: string) => string;
 
+export interface ReportOptions {
+  wheel: boolean; positions: boolean; dignities: boolean;
+  houses: boolean; aspects: boolean; form: boolean; notes: boolean;
+  considerations: boolean;
+}
+export const DEFAULT_REPORT_OPTIONS: ReportOptions = {
+  wheel: true, positions: true, dignities: true, houses: true,
+  aspects: true, form: true, notes: true, considerations: true,
+};
+
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -35,6 +45,7 @@ const CSS = `
 
 export function buildReportHtml(
   r: ChartResult, form: QuerentForm, notes: Note[], t: T, chartName: string,
+  opts: ReportOptions = DEFAULT_REPORT_OPTIONS,
 ): string {
   const P = (k: string) => `${PLANET_GLYPHS[k] ?? ""} ${t(`planet.${k}`)}`;
   const S = (k: string) => `${SIGN_GLYPHS[k] ?? ""} ${t(`sign.${k}`)}`;
@@ -100,23 +111,22 @@ export function buildReportHtml(
 <div class="noprint"><button onclick="window.print()">🖨 ${esc(t("report.print"))}</button></div>
 <h1>${title}</h1>
 <div class="meta">${metaLine}</div>
-${formRows ? `<h2>${t("form.title")}</h2><table>${formRows}</table>` : ""}
-${considerations}
-<div class="wheel">${r.svg}</div>
-<div class="page-break"></div>
-<h2>${t("chart.positions")}</h2>
+${opts.form && formRows ? `<h2>${t("form.title")}</h2><table>${formRows}</table>` : ""}
+${opts.considerations ? considerations : ""}
+${opts.wheel ? `<div class="wheel">${r.svg}</div><div class="page-break"></div>` : ""}
+${opts.positions ? `<h2>${t("chart.positions")}</h2>
 <table><thead><tr><th></th><th>${t("chart.degree")}</th><th>${t("house.label")}</th></tr></thead>
-<tbody>${positions}</tbody></table>
-<h2>${t("chart.dignities")}</h2>
+<tbody>${positions}</tbody></table>` : ""}
+${opts.dignities ? `<h2>${t("chart.dignities")}</h2>
 <table><thead><tr><th></th>${digCols.map((k) => `<th>${t(`dignity.${k}`)}</th>`).join("")}
 <th>${t("dignity.score")}</th></tr></thead><tbody>${dignities}</tbody></table>
-${r.almuten ? `<div class="badge">${t("dignity.almuten")}: ${P(r.almuten)}</div>` : ""}
-<h2>${t("chart.houses")}</h2>
+${r.almuten ? `<div class="badge">${t("dignity.almuten")}: ${P(r.almuten)}</div>` : ""}` : ""}
+${opts.houses ? `<h2>${t("chart.houses")}</h2>
 <table><thead><tr><th>${t("house.label")}</th><th>${t("house.cusp")}</th><th>${t("house.ruler")}</th></tr></thead>
-<tbody>${houses}</tbody></table>
-<h2>${t("chart.aspects")}</h2>
-<table><tbody>${aspects}</tbody></table>
-${notesHtml}
+<tbody>${houses}</tbody></table>` : ""}
+${opts.aspects ? `<h2>${t("chart.aspects")}</h2>
+<table><tbody>${aspects}</tbody></table>` : ""}
+${opts.notes ? notesHtml : ""}
 <div class="dim" style="margin-top:14px">AstroNow · ${new Date().toISOString().slice(0, 10)}</div>
 </body></html>`;
 }

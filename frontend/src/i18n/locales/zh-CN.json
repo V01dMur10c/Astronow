@@ -215,5 +215,15 @@
   "report.export": "导出报告",
   "report.print": "打印 / 另存为 PDF",
   "archive.saveAs": "另存为新档",
-  "archive.search": "搜索存档（标题/姓名/类别）"
+  "archive.search": "搜索存档（标题/姓名/类别）",
+  "input.mapHint": "点击地图选取地点，坐标与时区自动填入（地图瓦片需联网）",
+  "report.generate": "生成报告",
+  "report.opt.wheel": "星盘轮图",
+  "report.opt.positions": "行星位置",
+  "report.opt.dignities": "必然尊贵",
+  "report.opt.houses": "宫头",
+  "report.opt.aspects": "相位",
+  "report.opt.form": "问占信息",
+  "report.opt.notes": "笔记",
+  "report.opt.considerations": "考虑事项"
 }

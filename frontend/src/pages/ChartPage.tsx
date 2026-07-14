@@ -14,7 +14,7 @@ import { AccidentalsTable } from "../components/tables/AccidentalsTable";
 import { useChartStore } from "../stores/chartStore";
 import { useSettingsStore } from "../stores/settingsStore";
 import { formatIsoShort } from "../utils/format";
-import { buildReportHtml } from "../utils/report";
+import { buildReportHtml, DEFAULT_REPORT_OPTIONS, type ReportOptions } from "../utils/report";
 
 export function ChartPage() {
   const { t, i18n } = useTranslation();
@@ -23,6 +23,8 @@ export function ChartPage() {
   const settings = useSettingsStore((s) => s.settings);
   const display = settings?.display ?? {};
   const [refs, setRefs] = useState<HouseRefs | null>(null);
+  const [showExport, setShowExport] = useState(false);
+  const [repOpts, setRepOpts] = useState<ReportOptions>({ ...DEFAULT_REPORT_OPTIONS });
 
   useEffect(() => {
     void api.getHouseRefs().then(setRefs).catch(() => setRefs(null));
@@ -73,15 +75,31 @@ export function ChartPage() {
           )}
           {result && (
             <button className="ghost" data-tour-id="btn-export-report"
-              onClick={() => {
-                const html = buildReportHtml(result, form, notes, t, input.name);
-                void api.openReport(html, input.name || form.querent_name || "chart");
-              }}>
+              onClick={() => setShowExport(!showExport)}>
               🖨 {t("report.export")}
             </button>
           )}
         </div>
         {error && <div className="error-box">{error}</div>}
+        {result && showExport && (
+          <div className="export-opts" data-tour-id="export-options">
+            {(Object.keys(repOpts) as (keyof ReportOptions)[]).map((k) => (
+              <label key={k} className="row" style={{ gap: 6, cursor: "pointer" }}>
+                <input type="checkbox" checked={repOpts[k]}
+                  onChange={() => setRepOpts({ ...repOpts, [k]: !repOpts[k] })} />
+                {t(`report.opt.${k}`)}
+              </label>
+            ))}
+            <button className="primary" style={{ marginLeft: "auto" }}
+              onClick={() => {
+                const html = buildReportHtml(result, form, notes, t, input.name, repOpts);
+                void api.openReport(html, input.name || form.querent_name || "chart");
+                setShowExport(false);
+              }}>
+              {t("report.generate")}
+            </button>
+          </div>
+        )}
       </div>
 
       {result && display.considerations !== false && <ConsiderationsBanner r={result} />}
