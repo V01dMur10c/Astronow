@@ -2,7 +2,8 @@ import { useTranslation } from "react-i18next";
 import { availableLanguages } from "../i18n";
 import { useSettingsStore } from "../stores/settingsStore";
 
-const DISPLAY_KEYS = ["positions", "houses", "aspects", "dignities", "receptions", "lunarPhase"];
+const DISPLAY_KEYS = ["positions", "houses", "aspects", "dignities", "accidentals",
+  "considerations", "receptions", "lunarPhase"];
 
 export function SettingsPage() {
   const { t } = useTranslation();

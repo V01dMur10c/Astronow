@@ -11,9 +11,10 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from ..schemas import (
-    AspectItem, ChartInput, ChartMeta, ChartResult, DignityRow, HouseCusp,
-    LunarPhase, PointPosition, Reception, CLASSICAL_PLANETS,
+    AccidentalRow, AspectItem, ChartInput, ChartMeta, ChartResult, DignityRow,
+    HouseCusp, LunarPhase, MoonVoc, PointPosition, Reception, CLASSICAL_PLANETS,
 )
+from . import accidental as acc
 from . import dignities as dg
 
 # kerykeion 点名 → 本项目机器 key
@@ -44,6 +45,12 @@ _HOUSE_ATTRS = [
     "sixth_house", "seventh_house", "eighth_house", "ninth_house", "tenth_house",
     "eleventh_house", "twelfth_house",
 ]
+
+_ASPECT_ANGLES = {
+    "conjunction": 0, "semi_sextile": 30, "semi_square": 45, "sextile": 60,
+    "quintile": 72, "square": 90, "trine": 120, "sesquiquadrate": 135,
+    "biquintile": 144, "quincunx": 150, "opposition": 180,
+}
 
 _ASPECT_NAMES = {
     "conjunction": "conjunction", "opposition": "opposition", "trine": "trine",
@@ -129,9 +136,17 @@ def compute_chart(inp: ChartInput) -> ChartResult:
         p1 = _POINT_KEYS.get(getattr(a, "p1_name", ""), getattr(a, "p1_name", ""))
         p2 = _POINT_KEYS.get(getattr(a, "p2_name", ""), getattr(a, "p2_name", ""))
         name = _ASPECT_NAMES.get(str(getattr(a, "aspect", "")).lower(), str(getattr(a, "aspect", "")))
+        k1, k2 = str(p1).lower(), str(p2).lower()
+        applying = None
+        angle = _ASPECT_ANGLES.get(name)
+        if angle is not None and k1 in pos_by_key and k2 in pos_by_key:
+            applying = acc.aspect_applying(
+                pos_by_key[k1].abs_pos, pos_by_key[k1].speed,
+                pos_by_key[k2].abs_pos, pos_by_key[k2].speed, angle)
         aspects.append(AspectItem(
-            p1=str(p1).lower(), p2=str(p2).lower(), aspect=name,
+            p1=k1, p2=k2, aspect=name,
             orbit=round(float(getattr(a, "orbit", 0.0)), 4),
+            applying=applying,
         ))
 
     # ---- 必然尊贵 / 容纳 / almuten ----
@@ -142,6 +157,17 @@ def compute_chart(inp: ChartInput) -> ChartResult:
     recs = [Reception(**r) for r in dg.receptions(
         {k: pos_by_key[k].abs_pos for k in CLASSICAL_PLANETS if k in pos_by_key}, is_day)]
     almuten = dg.almuten_of_degree(asc.abs_pos, is_day) if asc else None
+
+    # ---- 偶然尊贵 / 月亮空虚 / 考虑事项 ----
+    acc_positions = {
+        k: {"abs_pos": pos_by_key[k].abs_pos, "speed": pos_by_key[k].speed,
+            "house": pos_by_key[k].house}
+        for k in (*CLASSICAL_PLANETS, "mean_node") if k in pos_by_key
+    }
+    accidentals = [AccidentalRow(**acc.accidental_row(k, acc_positions, is_day))
+                   for k in CLASSICAL_PLANETS if k in acc_positions]
+    moon_voc = MoonVoc(**acc.moon_void_of_course(acc_positions)) if "moon" in acc_positions else None
+    consids = acc.considerations(acc_positions, asc.abs_pos) if asc else []
 
     # ---- 月相 ----
     lunar = None
@@ -164,5 +190,6 @@ def compute_chart(inp: ChartInput) -> ChartResult:
     return ChartResult(
         svg=svg, positions=positions, houses=houses, aspects=aspects,
         dignities=dig_rows, receptions=recs, almuten=almuten,
+        accidentals=accidentals, moon_voc=moon_voc, considerations=consids,
         lunar_phase=lunar, meta=meta,
     )

@@ -219,3 +219,10 @@ button:disabled { opacity: .6; cursor: wait; }
   border: 2px solid var(--ring); border-top-color: transparent; border-radius: 50%;
   animation: orbit .7s linear infinite; vertical-align: -2px;
 }
+
+/* ---------- 考虑事项警示 ---------- */
+.panel.considerations { border-left: 3px solid var(--danger); }
+.badge.warn {
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger); border-color: transparent; font-weight: 600;
+}

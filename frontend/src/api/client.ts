@@ -16,7 +16,7 @@ export interface PointPosition {
   house: number | null; retrograde: boolean | null; speed: number | null;
 }
 export interface HouseCusp { house: number; abs_pos: number; sign: string; sign_deg: number; ruler: string }
-export interface AspectItem { p1: string; p2: string; aspect: string; orbit: number }
+export interface AspectItem { p1: string; p2: string; aspect: string; orbit: number; applying: boolean | null }
 export interface DignityRow {
   planet: string; sign: string; sign_deg: number;
   domicile: boolean; exaltation: boolean; triplicity: boolean; term: boolean; face: boolean;
@@ -25,10 +25,15 @@ export interface DignityRow {
   ruler_triplicity: string; ruler_term: string; ruler_face: string;
 }
 export interface Reception { receiver: string; received: string; dignity: string; mutual: boolean }
+export interface AccidentalItem { key: string; score: number }
+export interface AccidentalRow { planet: string; items: AccidentalItem[]; score: number }
+export interface NextMoonAspect { planet: string; aspect: string; in_degrees: number }
+export interface MoonVoc { void: boolean; deg_left_in_sign: number; next_aspects: NextMoonAspect[] }
 export interface ChartResult {
   svg: string;
   positions: PointPosition[]; houses: HouseCusp[]; aspects: AspectItem[];
   dignities: DignityRow[]; receptions: Reception[]; almuten: string | null;
+  accidentals: AccidentalRow[]; moon_voc: MoonVoc | null; considerations: string[];
   lunar_phase: { name: string; emoji: string } | null;
   meta: { is_day: boolean; house_system: string; iso_utc: string; local_iso: string; tz_str: string; lng: number; lat: number; name: string };
 }

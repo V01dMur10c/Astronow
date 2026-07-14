@@ -111,6 +111,29 @@ class ChartMeta(BaseModel):
     name: str = ""
 
 
+class AccidentalItem(BaseModel):
+    key: str                       # 如 "combust" "house_10" "partile_conj_jupiter"
+    score: int
+
+
+class AccidentalRow(BaseModel):
+    planet: str
+    items: list[AccidentalItem] = []
+    score: int = 0
+
+
+class NextMoonAspect(BaseModel):
+    planet: str
+    aspect: str
+    in_degrees: float
+
+
+class MoonVoc(BaseModel):
+    void: bool
+    deg_left_in_sign: float
+    next_aspects: list[NextMoonAspect] = []
+
+
 class ChartResult(BaseModel):
     svg: str
     positions: list[PointPosition]
@@ -119,6 +142,9 @@ class ChartResult(BaseModel):
     dignities: list[DignityRow]
     receptions: list[Reception]
     almuten: Optional[str] = None          # 命度 almuten（上升点）
+    accidentals: list[AccidentalRow] = []
+    moon_voc: Optional[MoonVoc] = None
+    considerations: list[str] = []         # 事前考虑事项警示 key
     lunar_phase: Optional[LunarPhase] = None
     meta: ChartMeta
 

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { ChartWheel } from "../components/ChartWheel";
+import { ConsiderationsBanner } from "../components/ConsiderationsBanner";
 import { DateTimeInput } from "../components/input/DateTimeInput";
 import { LocationPicker } from "../components/input/LocationPicker";
 import { NotesPanel } from "../components/NotesPanel";
@@ -7,6 +8,7 @@ import { QuerentFormPanel } from "../components/QuerentFormPanel";
 import {
   AspectsTable, DignitiesTable, HousesTable, PositionsTable, ReceptionsTable,
 } from "../components/tables/ChartTables";
+import { AccidentalsTable } from "../components/tables/AccidentalsTable";
 import { useChartStore } from "../stores/chartStore";
 import { useSettingsStore } from "../stores/settingsStore";
 import { formatIsoShort } from "../utils/format";
@@ -59,6 +61,8 @@ export function ChartPage() {
         {error && <div className="error-box">{error}</div>}
       </div>
 
+      {result && display.considerations !== false && <ConsiderationsBanner r={result} />}
+
       {result && (
         <div className="chart-layout">
           <div>
@@ -83,6 +87,9 @@ export function ChartPage() {
             )}
             {display.dignities !== false && (
               <div className="panel"><h3>{t("chart.dignities")}</h3><DignitiesTable r={result} /></div>
+            )}
+            {display.accidentals !== false && (
+              <div className="panel"><h3>{t("chart.accidentals")}</h3><AccidentalsTable r={result} /></div>
             )}
             {display.houses !== false && (
               <div className="panel"><h3>{t("chart.houses")}</h3><HousesTable r={result} /></div>

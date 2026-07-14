@@ -57,6 +57,8 @@ export function AspectsTable({ r }: { r: ChartResult }) {
             <td><span className="glyph">{ASPECT_GLYPHS[a.aspect] ?? ""}</span>{t(`aspect.${a.aspect}`)}</td>
             <td><span className="glyph">{P(a.p2)}</span>{t(`planet.${a.p2}`)}</td>
             <td className="dim">{a.orbit.toFixed(2)}°</td>
+            <td>{a.applying === true ? <span className="badge gold">{t("chart.applying")}</span>
+              : a.applying === false ? <span className="badge">{t("chart.separating")}</span> : null}</td>
           </tr>
         ))}
       </tbody>

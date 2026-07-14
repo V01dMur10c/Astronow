@@ -5,6 +5,7 @@ import i18n from "../i18n";
 const DEFAULT_DISPLAY: Record<string, boolean> = {
   positions: true, houses: true, aspects: true,
   dignities: true, receptions: false, lunarPhase: true,
+  accidentals: true, considerations: true,
 };
 
 interface SettingsState {
