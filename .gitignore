@@ -24,3 +24,4 @@ Morinus-Source-Codes-main/
 .DS_Store
 Thumbs.db
 build_log.txt
+*.tsbuildinfo
