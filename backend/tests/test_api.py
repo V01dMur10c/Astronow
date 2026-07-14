@@ -111,3 +111,11 @@ class TestRefsApi:
             pl = d["planets"][k]
             assert pl["significations"] and pl["qualities"] and pl["body"]
         assert len(d["turning"]["rules"]) >= 4
+
+    def test_guides_shape(self, client):
+        d = client.get("/api/refs").json()
+        assert len(d["guides"]) == 11
+        for k in ("lost", "marriage", "career", "lawsuit", "pregnancy"):
+            g = d["guides"][k]
+            assert len(g["points"]) >= 3 and len(g["pages"]) == 2
+        assert len(d["timing"]["points"]) >= 5

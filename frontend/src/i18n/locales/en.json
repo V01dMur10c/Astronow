@@ -205,5 +205,11 @@
   "refs.turn.offset": "Their (derived house)",
   "refs.turn.result": "Radical house",
   "refs.turn.of": "of",
-  "refs.turn.rules": "Turning rules"
+  "refs.turn.rules": "Turning rules",
+  "category.pregnancy": "Pregnancy",
+  "category.property": "Property Deals",
+  "category.truth": "True or False",
+  "guide.show": "Show judgment guide",
+  "refs.tab.guides": "Question Guides",
+  "refs.tab.timing": "Timing"
 }

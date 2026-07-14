@@ -4,14 +4,19 @@ import { PLANET_GLYPHS } from "../utils/format";
 
 /** 全量参考数据（/api/refs），结构见 backend data/horary_refs.json。 */
 interface RefEntry { pages: number[]; significations: string[]; body: string; notes: string[]; qualities?: string }
+interface Guide { pages: number[]; points: string[] }
 interface AllRefs {
   source: { title: string; author: string; edition: string; note: string };
   houses: Record<string, RefEntry>;
   planets: Record<string, RefEntry>;
   turning: { pages: number[]; rules: string[] };
+  guides: Record<string, Guide>;
+  timing: Guide;
 }
 
-type Tab = "houses" | "planets" | "turning";
+type Tab = "houses" | "planets" | "guides" | "timing" | "turning";
+const GUIDE_ORDER = ["lost", "marriage", "career", "lawsuit", "illness", "wealth",
+  "pregnancy", "property", "education", "travel", "truth"];
 const PLANET_ORDER = ["saturn", "jupiter", "mars", "sun", "venus", "mercury", "moon"];
 
 function Source({ refs, pages }: { refs: AllRefs; pages: number[] }) {
@@ -119,14 +124,14 @@ export function ReferencePage() {
       <div className="panel">
         <h3>{t("refs.title")}</h3>
         <div className="tabs">
-          {(["houses", "planets", "turning"] as Tab[]).map((k) => (
+          {(["houses", "planets", "guides", "timing", "turning"] as Tab[]).map((k) => (
             <button key={k} className={`tab ${tab === k ? "active" : ""}`}
               onClick={() => { setTab(k); setOpen(null); }} data-tour-id={`refs-tab-${k}`}>
               {t(`refs.tab.${k}`)}
             </button>
           ))}
         </div>
-        {tab !== "turning" && (
+        {(tab === "houses" || tab === "planets" || tab === "guides") && (
           <input style={{ width: "100%", marginBottom: 10 }} placeholder={t("refs.search")}
             value={q} onChange={(e) => setQ(e.target.value)} />
         )}
@@ -135,6 +140,34 @@ export function ReferencePage() {
         {tab === "planets" && list(
           PLANET_ORDER, (k) => refs.planets[k],
           (k) => `${PLANET_GLYPHS[k] ?? ""} ${t(`planet.${k}`)}`)}
+        {tab === "guides" && GUIDE_ORDER.filter((k) => refs.guides[k]).filter((k) => {
+          const g = refs.guides[k];
+          return !q.trim() || g.points.some((x) => x.includes(q.trim()));
+        }).map((k) => (
+          <div key={k} className="panel" style={{ padding: 12, marginBottom: 8 }}>
+            <div className="list-row" style={{ border: "none", cursor: "pointer", padding: 4 }}
+              onClick={() => setOpen(open === k ? null : k)}>
+              <span style={{ fontWeight: 600 }}>{t(`category.${k}`)}</span>
+              <span className="dim">{open === k ? "▾" : "▸"}</span>
+            </div>
+            {open === k && (
+              <div className="ref-detail">
+                <ol className="guide-list">
+                  {refs.guides[k].points.map((x, i) => <li key={i}>{x}</li>)}
+                </ol>
+                <Source refs={refs} pages={refs.guides[k].pages} />
+              </div>
+            )}
+          </div>
+        ))}
+        {tab === "timing" && (
+          <div className="ref-detail">
+            <ol className="guide-list">
+              {refs.timing.points.map((x, i) => <li key={i}>{x}</li>)}
+            </ol>
+            <Source refs={refs} pages={refs.timing.pages} />
+          </div>
+        )}
         {tab === "turning" && <TurningCalc refs={refs} />}
         <div className="dim" style={{ fontSize: 11.5, marginTop: 8 }}>{refs.source.note}</div>
       </div>

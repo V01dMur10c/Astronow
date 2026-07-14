@@ -205,5 +205,11 @@
   "refs.turn.offset": "其之（相对宫）",
   "refs.turn.result": "基准盘宫位",
   "refs.turn.of": "之",
-  "refs.turn.rules": "转宫规则"
+  "refs.turn.rules": "转宫规则",
+  "category.pregnancy": "怀孕生育",
+  "category.property": "房产交易",
+  "category.truth": "消息真伪",
+  "guide.show": "查看判法指南",
+  "refs.tab.guides": "问题指南",
+  "refs.tab.timing": "应期"
 }
