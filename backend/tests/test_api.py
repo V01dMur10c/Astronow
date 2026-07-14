@@ -103,3 +103,11 @@ class TestRefsApi:
             assert h["significations"] and h["body"]
             assert isinstance(h["pages"], list)
         assert "Frawley" in d["source"]["author"]
+
+    def test_all_refs_shape(self, client):
+        d = client.get("/api/refs").json()
+        assert len(d["planets"]) == 7
+        for k in ("saturn", "moon", "mercury"):
+            pl = d["planets"][k]
+            assert pl["significations"] and pl["qualities"] and pl["body"]
+        assert len(d["turning"]["rules"]) >= 4

@@ -1,4 +1,4 @@
-"""古典文献参考数据（当前：Frawley 宫位征象表，data/horary_refs.json）。"""
+"""古典文献参考数据（Frawley 宫位/行星征象与转宫规则，data/horary_refs.json）。"""
 from __future__ import annotations
 
 import json
@@ -17,6 +17,12 @@ def _load() -> dict:
     return json.loads(_DATA.read_text(encoding="utf-8"))
 
 
+@router.get("/refs")
+def all_refs() -> dict:
+    return _load()
+
+
 @router.get("/refs/houses")
 def house_refs() -> dict:
-    return _load()
+    d = _load()
+    return {"source": d["source"], "houses": d["houses"]}

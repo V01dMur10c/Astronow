@@ -194,5 +194,16 @@
   "settings.display.considerations": "Considerations Warnings",
   "refs.hint": "Click a house row for its significations (Frawley, The Horary Textbook)",
   "refs.body": "Body parts",
-  "refs.notes": "Distinctions"
+  "refs.notes": "Distinctions",
+  "nav.reference": "Reference",
+  "refs.title": "Classical Reference (Frawley, The Horary Textbook)",
+  "refs.tab.houses": "Houses",
+  "refs.tab.planets": "Planets",
+  "refs.tab.turning": "Turning",
+  "refs.search": "Search significations (e.g. thief, marriage, lost object…)",
+  "refs.turn.base": "Whose (base house)",
+  "refs.turn.offset": "Their (derived house)",
+  "refs.turn.result": "Radical house",
+  "refs.turn.of": "of",
+  "refs.turn.rules": "Turning rules"
 }

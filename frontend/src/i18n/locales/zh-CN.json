@@ -194,5 +194,16 @@
   "settings.display.considerations": "考虑事项警示",
   "refs.hint": "点击宫位行查看该宫征象（Frawley《The Horary Textbook》）",
   "refs.body": "身体对应",
-  "refs.notes": "辨析"
+  "refs.notes": "辨析",
+  "nav.reference": "参考",
+  "refs.title": "古典参考（Frawley《The Horary Textbook》）",
+  "refs.tab.houses": "宫位",
+  "refs.tab.planets": "行星",
+  "refs.tab.turning": "转宫",
+  "refs.search": "搜索征象关键词（如：小偷、婚姻、失物…）",
+  "refs.turn.base": "谁的（基准宫）",
+  "refs.turn.offset": "其之（相对宫）",
+  "refs.turn.result": "基准盘宫位",
+  "refs.turn.of": "之",
+  "refs.turn.rules": "转宫规则"
 }
