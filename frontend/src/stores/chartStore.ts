@@ -11,7 +11,7 @@ function nowInput(): ChartInput {
     hour: d.getHours(), minute: d.getMinutes(), second: d.getSeconds(),
     lng: 116.4074, lat: 39.9042, tz_str: "Asia/Shanghai",
     house_system: "R", point_set: "classical",
-    svg_theme: "dark", svg_language: "CN",
+    svg_theme: "light", svg_language: "CN",
   };
 }
 

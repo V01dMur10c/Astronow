@@ -21,7 +21,7 @@ export default function App() {
     <TourProvider>
       <div className="app">
         <nav className="sidebar" data-tour-id="sidebar">
-          <div className="brand">✶ AstroNow</div>
+          <div className="brand"><span className="star">✶</span> AstroNow</div>
           {(["chart", "archive", "settings"] as Page[]).map((p) => (
             <button key={p} className={`nav-item ${page === p ? "active" : ""}`}
               onClick={() => setPage(p)} data-tour-id={`nav-${p}`}>

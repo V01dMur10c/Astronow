@@ -18,6 +18,7 @@ class TestComputeChart:
     def test_basic_result_shape(self):
         r = compute_chart(_inp())
         assert r.svg.lstrip().startswith("<")
+        assert "<title>" not in r.svg  # tooltip 已剥离
         keys = {p.key for p in r.positions}
         assert {"sun", "moon", "saturn", "ascendant"} <= keys
         assert len(r.houses) == 12

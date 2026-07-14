@@ -5,6 +5,8 @@ kerykeion 模型字段跨版本有差异，此处统一防御式读取并归一�
 """
 from __future__ import annotations
 
+import re
+
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -78,6 +80,8 @@ def compute_chart(inp: ChartInput) -> ChartResult:
         theme=inp.svg_theme,
         chart_language=inp.svg_language,
     ).generate_svg_string()
+    # 去掉 SVG <title>：浏览器会将其显示为无用的悬停 tooltip
+    svg = re.sub(r"<title>.*?</title>", "", svg, flags=re.S)
 
     # ---- 位置 ----
     positions: list[PointPosition] = []

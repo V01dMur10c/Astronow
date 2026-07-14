@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { ChartWheel } from "../components/ChartWheel";
 import { DateTimeInput } from "../components/input/DateTimeInput";
 import { LocationPicker } from "../components/input/LocationPicker";
 import { NotesPanel } from "../components/NotesPanel";
@@ -19,7 +20,7 @@ export function ChartPage() {
   const onCompute = () => {
     setInput({
       svg_language: i18n.language.startsWith("zh") ? "CN" : "EN",
-      svg_theme: settings?.theme === "light" ? "light" : "dark",
+      svg_theme: settings?.theme === "dark" ? "dark" : "light",
       house_system: input.house_system || settings?.house_system || "R",
       point_set: settings?.point_set ?? "classical",
     });
@@ -42,6 +43,7 @@ export function ChartPage() {
         </div>
         <div className="row" style={{ marginTop: 12 }}>
           <button className="primary" onClick={onCompute} disabled={loading} data-tour-id="btn-compute">
+            {loading && <span className="spinner" />}
             {loading ? t("common.loading") : t("chart.compute")}
           </button>
           <select value={input.house_system} onChange={(e) => setInput({ house_system: e.target.value })}
@@ -60,8 +62,9 @@ export function ChartPage() {
       {result && (
         <div className="chart-layout">
           <div>
-            <div className="panel wheel-box" data-tour-id="chart-wheel"
-              dangerouslySetInnerHTML={{ __html: result.svg }} />
+            <div className="panel wheel-box">
+              <ChartWheel svg={result.svg} />
+            </div>
             <div className="panel">
               <div className="row">
                 <span className="badge gold">{result.meta.is_day ? t("chart.dayChart") : t("chart.nightChart")}</span>

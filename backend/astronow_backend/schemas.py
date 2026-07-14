@@ -163,7 +163,7 @@ class ArchiveSummary(BaseModel):
 
 class Settings(BaseModel):
     language: str = "zh-CN"
-    theme: Literal["dark", "light"] = "dark"
+    theme: Literal["dark", "light"] = "light"
     house_system: HouseSystem = "R"
     point_set: Literal["classical", "modern"] = "classical"
     map_provider: Literal["baidu", "amap", "google"] = "baidu"
