@@ -1,13 +1,31 @@
 """FastAPI 应用工厂。开发时 vite(5173) 跨端口访问，故开 CORS。"""
 from __future__ import annotations
 
+import mimetypes
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .api import charts, locations, archives, settings as settings_api, parse as parse_api
 
 
+def _fix_mimetypes() -> None:
+    """Windows 下 mimetypes 读注册表，.js 常被改成 text/plain，
+    导致浏览器按严格 MIME 规则拒绝执行 ES module。这里强制注册正确类型。"""
+    for mime, ext in (
+        ("application/javascript", ".js"),
+        ("application/javascript", ".mjs"),
+        ("text/css", ".css"),
+        ("image/svg+xml", ".svg"),
+        ("application/json", ".json"),
+        ("application/wasm", ".wasm"),
+        ("text/html", ".html"),
+    ):
+        mimetypes.add_type(mime, ext)
+
+
 def create_app() -> FastAPI:
+    _fix_mimetypes()
     app = FastAPI(title="AstroNow Backend", version="0.1.0")
     app.add_middleware(
         CORSMiddleware,
