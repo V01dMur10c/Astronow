@@ -1,5 +1,6 @@
+import { Fragment, useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { ChartResult } from "../../api/client";
+import type { ChartResult, HouseRefs } from "../../api/client";
 import { ASPECT_GLYPHS, PLANET_GLYPHS, SIGN_GLYPHS, formatSignDeg } from "../../utils/format";
 
 const P = (k: string) => PLANET_GLYPHS[k] ?? "";
@@ -27,21 +28,55 @@ export function PositionsTable({ r }: { r: ChartResult }) {
   );
 }
 
-export function HousesTable({ r }: { r: ChartResult }) {
+export function HousesTable({ r, refs }: { r: ChartResult; refs?: HouseRefs | null }) {
   const { t } = useTranslation();
+  const [open, setOpen] = useState<number | null>(null);
   return (
-    <table className="data" data-tour-id="table-houses">
-      <thead><tr><th>{t("house.label")}</th><th>{t("house.cusp")}</th><th>{t("house.ruler")}</th></tr></thead>
-      <tbody>
-        {r.houses.map((h) => (
-          <tr key={h.house}>
-            <td>{t(`house.${h.house}`)}</td>
-            <td><span className="glyph">{S(h.sign)}</span>{formatSignDeg(h.sign_deg)} {t(`sign.${h.sign}`)}</td>
-            <td><span className="glyph">{P(h.ruler)}</span>{t(`planet.${h.ruler}`)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <div>
+      {refs && <div className="dim" style={{ fontSize: 12, marginBottom: 6 }}>{t("refs.hint")}</div>}
+      <table className="data" data-tour-id="table-houses">
+        <thead><tr><th>{t("house.label")}</th><th>{t("house.cusp")}</th><th>{t("house.ruler")}</th><th></th></tr></thead>
+        <tbody>
+          {r.houses.map((h) => {
+            const ref = refs?.houses[String(h.house)];
+            const expanded = open === h.house;
+            return (
+              <Fragment key={h.house}>
+                <tr onClick={() => ref && setOpen(expanded ? null : h.house)}
+                  style={ref ? { cursor: "pointer" } : undefined}>
+                  <td>{t(`house.${h.house}`)}</td>
+                  <td><span className="glyph">{S(h.sign)}</span>{formatSignDeg(h.sign_deg)} {t(`sign.${h.sign}`)}</td>
+                  <td><span className="glyph">{P(h.ruler)}</span>{t(`planet.${h.ruler}`)}</td>
+                  <td className="dim">{ref ? (expanded ? "▾" : "▸") : ""}</td>
+                </tr>
+                {expanded && ref && (
+                  <tr className="ref-row">
+                    <td colSpan={4}>
+                      <div className="ref-detail">
+                        <div className="row" style={{ gap: 5, marginBottom: 6 }}>
+                          {ref.significations.map((x, i) => <span key={i} className="badge">{x}</span>)}
+                        </div>
+                        <div style={{ fontSize: 12.5 }}><b>{t("refs.body")}</b>：{ref.body}</div>
+                        {ref.notes.length > 0 && (
+                          <ul className="ref-notes">
+                            {ref.notes.map((x, i) => <li key={i}>{x}</li>)}
+                          </ul>
+                        )}
+                        {refs && (
+                          <div className="dim" style={{ fontSize: 11.5, marginTop: 6 }}>
+                            {refs.source.author},《{refs.source.title}》 · {refs.source.edition} · pp.{ref.pages[0]}-{ref.pages[1]}
+                          </div>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                )}
+              </Fragment>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

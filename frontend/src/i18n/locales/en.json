@@ -191,5 +191,8 @@
   "voc.detail": "Moon perfects no further aspect in this sign; degrees to exit:",
   "voc.next": "Moon's next aspect",
   "settings.display.accidentals": "Accidental Dignities",
-  "settings.display.considerations": "Considerations Warnings"
+  "settings.display.considerations": "Considerations Warnings",
+  "refs.hint": "Click a house row for its significations (Frawley, The Horary Textbook)",
+  "refs.body": "Body parts",
+  "refs.notes": "Distinctions"
 }

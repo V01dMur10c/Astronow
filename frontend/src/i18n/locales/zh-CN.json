@@ -191,5 +191,8 @@
   "voc.detail": "月亮离开本星座前不再形成任何相位，距换座",
   "voc.next": "月亮下一相位",
   "settings.display.accidentals": "偶然尊贵表",
-  "settings.display.considerations": "考虑事项警示"
+  "settings.display.considerations": "考虑事项警示",
+  "refs.hint": "点击宫位行查看该宫征象（Frawley《The Horary Textbook》）",
+  "refs.body": "身体对应",
+  "refs.notes": "辨析"
 }

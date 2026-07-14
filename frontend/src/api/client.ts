@@ -58,6 +58,11 @@ export interface Settings {
 }
 export interface SavedLocation { id: string; name: string; lng: number; lat: number; tz_str: string }
 export interface City { name: string; name_zh: string; country: string; lng: number; lat: number; tz_str: string }
+export interface HouseRef { pages: number[]; significations: string[]; body: string; notes: string[] }
+export interface HouseRefs {
+  source: { title: string; author: string; edition: string; note: string };
+  houses: Record<string, HouseRef>;
+}
 
 async function req<T>(url: string, init?: RequestInit): Promise<T> {
   const r = await fetch(url, {
@@ -98,6 +103,8 @@ export const api = {
   getArchive: (id: string) => req<ChartArchive>(`/api/archives/${id}`),
   deleteArchive: (id: string) =>
     req<{ ok: boolean }>(`/api/archives/${id}`, { method: "DELETE" }),
+
+  getHouseRefs: () => req<HouseRefs>("/api/refs/houses"),
 
   getSettings: () => req<Settings>("/api/settings"),
   putSettings: (s: Settings) =>

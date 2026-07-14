@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { api, type HouseRefs } from "../api/client";
 import { ChartWheel } from "../components/ChartWheel";
 import { ConsiderationsBanner } from "../components/ConsiderationsBanner";
 import { DateTimeInput } from "../components/input/DateTimeInput";
@@ -18,6 +20,11 @@ export function ChartPage() {
   const { input, setInput, result, compute, loading, error, saveArchive, archiveId } = useChartStore();
   const settings = useSettingsStore((s) => s.settings);
   const display = settings?.display ?? {};
+  const [refs, setRefs] = useState<HouseRefs | null>(null);
+
+  useEffect(() => {
+    void api.getHouseRefs().then(setRefs).catch(() => setRefs(null));
+  }, []);
 
   const onCompute = () => {
     setInput({
@@ -92,7 +99,7 @@ export function ChartPage() {
               <div className="panel"><h3>{t("chart.accidentals")}</h3><AccidentalsTable r={result} /></div>
             )}
             {display.houses !== false && (
-              <div className="panel"><h3>{t("chart.houses")}</h3><HousesTable r={result} /></div>
+              <div className="panel"><h3>{t("chart.houses")}</h3><HousesTable r={result} refs={refs} /></div>
             )}
             {display.aspects !== false && (
               <div className="panel"><h3>{t("chart.aspects")}</h3><AspectsTable r={result} /></div>

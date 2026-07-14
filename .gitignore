@@ -25,3 +25,6 @@ Morinus-Source-Codes-main/
 Thumbs.db
 build_log.txt
 *.tsbuildinfo
+
+# 参考书籍（版权物，不入库）
+*.pdf

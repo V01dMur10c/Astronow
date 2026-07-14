@@ -92,3 +92,14 @@ class TestArchivesApi:
     def test_invalid_input_422(self, client):
         bad = dict(self._input, month=13)
         assert client.post("/api/archives", json={"input": bad}).status_code == 422
+
+
+class TestRefsApi:
+    def test_house_refs_shape(self, client):
+        d = client.get("/api/refs/houses").json()
+        assert len(d["houses"]) == 12
+        for n in range(1, 13):
+            h = d["houses"][str(n)]
+            assert h["significations"] and h["body"]
+            assert isinstance(h["pages"], list)
+        assert "Frawley" in d["source"]["author"]

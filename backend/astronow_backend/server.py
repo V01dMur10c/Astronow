@@ -6,7 +6,7 @@ import mimetypes
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .api import charts, locations, archives, settings as settings_api, parse as parse_api
+from .api import charts, locations, archives, refs, settings as settings_api, parse as parse_api
 
 
 def _fix_mimetypes() -> None:
@@ -34,7 +34,7 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
     for router in (charts.router, locations.router, archives.router,
-                   settings_api.router, parse_api.router):
+                   refs.router, settings_api.router, parse_api.router):
         app.include_router(router, prefix="/api")
 
     @app.get("/api/health")
