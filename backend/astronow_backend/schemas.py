@@ -187,6 +187,7 @@ class City(BaseModel):
     lng: float
     lat: float
     tz_str: str
+    pop: int = 0
 
 
 # ---------- 解析 ----------

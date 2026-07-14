@@ -1,7 +1,6 @@
-"""离线城市库检索。
+"""离线城市库检索（GeoNames cities15000，32k+ 城市，见 scripts/build_cities.py）。
 
-数据文件 data/cities.json：[{name, name_zh, country, lng, lat, tz_str}]。
-当前内置精简种子库；M3 换 GeoNames cities15000 生成的完整库（脚本 scripts/build_cities.py，待写）。
+数据已按人口降序预排序，线性扫描即天然按人口排名。
 """
 from __future__ import annotations
 
@@ -24,13 +23,14 @@ def search(q: str, limit: int = 20) -> list[City]:
     q = q.strip().lower()
     if not q:
         return []
-    starts, contains = [], []
+    starts: list[City] = []
+    contains: list[City] = []
     for c in _load():
-        names = (c.name.lower(), c.name_zh)
-        if any(n.startswith(q) for n in names if n):
+        nl = c.name.lower()
+        if nl.startswith(q) or (c.name_zh and c.name_zh.startswith(q)):
             starts.append(c)
-        elif any(q in n for n in names if n):
+            if len(starts) >= limit:
+                break
+        elif len(contains) < limit and (q in nl or (c.name_zh and q in c.name_zh)):
             contains.append(c)
-        if len(starts) >= limit:
-            break
     return (starts + contains)[:limit]
