@@ -245,3 +245,22 @@ button:disabled { opacity: .6; cursor: wait; }
   margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--border);
   border-radius: 10px; animation: fadeUp .25s ease both; font-size: 13px;
 }
+
+/* ---------- 星盘符号悬停高亮与释义气泡 ---------- */
+.kr-hot { cursor: help; transition: filter .15s ease, opacity .15s ease; }
+.kr-hot:hover {
+  filter: drop-shadow(0 0 2px var(--accent)) drop-shadow(0 0 6px var(--accent));
+}
+.wheel-tooltip {
+  position: absolute; top: 0; left: 0; z-index: 30; pointer-events: none;
+  max-width: 260px; padding: 9px 12px; border-radius: 10px;
+  background: color-mix(in srgb, var(--bg-panel) 94%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--accent-soft); box-shadow: var(--shadow-lift);
+  font-size: 12.5px; line-height: 1.5; opacity: 0;
+  transition: opacity .12s ease;
+}
+.wheel-tooltip .tt-title {
+  font-weight: 700; color: var(--accent); font-size: 13.5px; margin-bottom: 2px;
+}
+.wheel-tooltip .tt-info { color: var(--text-dim); font-size: 11.5px; margin-top: 3px; }
