@@ -211,5 +211,9 @@
   "category.truth": "消息真伪",
   "guide.show": "查看判法指南",
   "refs.tab.guides": "问题指南",
-  "refs.tab.timing": "应期"
+  "refs.tab.timing": "应期",
+  "report.export": "导出报告",
+  "report.print": "打印 / 另存为 PDF",
+  "archive.saveAs": "另存为新档",
+  "archive.search": "搜索存档（标题/姓名/类别）"
 }

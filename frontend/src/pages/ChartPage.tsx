@@ -14,10 +14,12 @@ import { AccidentalsTable } from "../components/tables/AccidentalsTable";
 import { useChartStore } from "../stores/chartStore";
 import { useSettingsStore } from "../stores/settingsStore";
 import { formatIsoShort } from "../utils/format";
+import { buildReportHtml } from "../utils/report";
 
 export function ChartPage() {
   const { t, i18n } = useTranslation();
-  const { input, setInput, result, compute, loading, error, saveArchive, archiveId } = useChartStore();
+  const { input, setInput, result, compute, loading, error, saveArchive, saveAsNew, archiveId,
+    form, notes } = useChartStore();
   const settings = useSettingsStore((s) => s.settings);
   const display = settings?.display ?? {};
   const [refs, setRefs] = useState<HouseRefs | null>(null);
@@ -62,6 +64,20 @@ export function ChartPage() {
           {result && (
             <button className="ghost" onClick={() => void saveArchive()} data-tour-id="btn-save-archive">
               {archiveId ? "✓ " : ""}{t("archive.save")}
+            </button>
+          )}
+          {result && archiveId && (
+            <button className="ghost" onClick={() => void saveAsNew()} data-tour-id="btn-save-as">
+              {t("archive.saveAs")}
+            </button>
+          )}
+          {result && (
+            <button className="ghost" data-tour-id="btn-export-report"
+              onClick={() => {
+                const html = buildReportHtml(result, form, notes, t, input.name);
+                void api.openReport(html, input.name || form.querent_name || "chart");
+              }}>
+              🖨 {t("report.export")}
             </button>
           )}
         </div>

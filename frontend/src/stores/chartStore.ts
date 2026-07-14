@@ -31,6 +31,7 @@ interface ChartState {
   addNote: (n: Note) => void;
   removeNote: (idx: number) => void;
   saveArchive: () => Promise<string>;
+  saveAsNew: () => Promise<string>;
   loadArchive: (id: string) => Promise<void>;
   reset: () => void;
 }
@@ -75,6 +76,11 @@ export const useChartStore = create<ChartState>((set, get) => ({
     } as ChartArchive);
     set({ archiveId: saved.id });
     return saved.id;
+  },
+
+  saveAsNew: async () => {
+    set({ archiveId: "" });
+    return get().saveArchive();
   },
 
   loadArchive: async (id) => {

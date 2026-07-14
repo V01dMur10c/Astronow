@@ -52,6 +52,11 @@ if errorlevel 1 ( cd .. & echo frontend build failed & goto :fail )
 cd ..
 
 echo [3/4] PyInstaller (takes a while)...
+rem -- keep user data across rebuilds --
+if exist "dist\AstroNow\userdata" (
+    if exist ".userdata_backup" rmdir /s /q ".userdata_backup"
+    move "dist\AstroNow\userdata" ".userdata_backup" >nul
+)
 ".venv\Scripts\python.exe" -m PyInstaller --noconfirm --clean --onedir --windowed ^
     --name AstroNow ^
     --paths backend ^
@@ -64,6 +69,10 @@ echo [3/4] PyInstaller (takes a while)...
     --hidden-import astronow_backend ^
     app\main.py >> "%LOG%" 2>&1
 if errorlevel 1 ( echo PyInstaller failed & goto :fail )
+if exist ".userdata_backup" (
+    move ".userdata_backup" "dist\AstroNow\userdata" >nul
+    echo   userdata restored.
+)
 
 echo [4/4] Done!
 echo.

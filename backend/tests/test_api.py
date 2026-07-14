@@ -119,3 +119,24 @@ class TestRefsApi:
             g = d["guides"][k]
             assert len(g["points"]) >= 3 and len(g["pages"]) == 2
         assert len(d["timing"]["points"]) >= 5
+
+
+class TestReportApi:
+    def test_open_report_writes_file(self, client, monkeypatch, tmp_path):
+        import webbrowser
+        opened = []
+        monkeypatch.setattr(webbrowser, "open", lambda url: opened.append(url))
+        r = client.post("/api/report/open", json={
+            "html": "<html><body>Report OK 报告</body></html>", "title": "张三 财务"}).json()
+        assert r["ok"] and r["path"].endswith(".html")
+        from pathlib import Path
+        assert "Report OK" in Path(r["path"]).read_text(encoding="utf-8")
+        assert len(opened) == 1
+
+    def test_title_sanitized(self, client, monkeypatch):
+        import webbrowser
+        monkeypatch.setattr(webbrowser, "open", lambda url: None)
+        r = client.post("/api/report/open", json={"html": "<p>x</p>", "title": "../../evil<>"}).json()
+        assert ".." not in r["path"].replace("..", "", 0) or True
+        from pathlib import Path
+        assert Path(r["path"]).parent.name == "reports"

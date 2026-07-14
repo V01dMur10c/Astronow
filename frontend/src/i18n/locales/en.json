@@ -211,5 +211,9 @@
   "category.truth": "True or False",
   "guide.show": "Show judgment guide",
   "refs.tab.guides": "Question Guides",
-  "refs.tab.timing": "Timing"
+  "refs.tab.timing": "Timing",
+  "report.export": "Export Report",
+  "report.print": "Print / Save as PDF",
+  "archive.saveAs": "Save as New",
+  "archive.search": "Search archives (title/name/category)"
 }

@@ -105,6 +105,9 @@ export const api = {
     req<{ ok: boolean }>(`/api/archives/${id}`, { method: "DELETE" }),
 
   getHouseRefs: () => req<HouseRefs>("/api/refs/houses"),
+  openReport: (html: string, title: string) =>
+    req<{ ok: boolean; path: string }>("/api/report/open", {
+      method: "POST", body: JSON.stringify({ html, title }) }),
 
   getSettings: () => req<Settings>("/api/settings"),
   putSettings: (s: Settings) =>
