@@ -6,7 +6,7 @@ import mimetypes
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .api import charts, locations, archives, refs, report, settings as settings_api, parse as parse_api
+from .api import charts, library, locations, archives, refs, report, settings as settings_api, parse as parse_api
 
 
 def _fix_mimetypes() -> None:
@@ -33,7 +33,7 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    for router in (charts.router, locations.router, archives.router,
+    for router in (charts.router, locations.router, archives.router, library.router,
                    refs.router, report.router, settings_api.router, parse_api.router):
         app.include_router(router, prefix="/api")
 

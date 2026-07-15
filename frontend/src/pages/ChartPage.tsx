@@ -11,6 +11,7 @@ import {
   AspectsTable, DignitiesTable, HousesTable, PositionsTable, ReceptionsTable,
 } from "../components/tables/ChartTables";
 import { AccidentalsTable } from "../components/tables/AccidentalsTable";
+import { JudgmentWizard } from "../components/JudgmentWizard";
 import { useChartStore } from "../stores/chartStore";
 import { useSettingsStore } from "../stores/settingsStore";
 import { formatIsoShort } from "../utils/format";
@@ -120,6 +121,7 @@ export function ChartPage() {
               </div>
             </div>
             <QuerentFormPanel />
+            <JudgmentWizard r={result} />
             <NotesPanel />
           </div>
           <div>

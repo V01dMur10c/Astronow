@@ -264,3 +264,46 @@ button:disabled { opacity: .6; cursor: wait; }
   font-weight: 700; color: var(--accent); font-size: 13.5px; margin-bottom: 2px;
 }
 .wheel-tooltip .tt-info { color: var(--text-dim); font-size: 11.5px; margin-top: 3px; }
+
+/* ---------- 解卦向导 ---------- */
+.wizard-step { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 6px; overflow: hidden; }
+.wizard-step.open { border-color: var(--accent-soft); box-shadow: var(--shadow); }
+.wizard-head { display: flex; align-items: center; gap: 10px; padding: 9px 12px; cursor: pointer; }
+.wizard-head:hover { background: var(--bg-elevated); }
+.wizard-num {
+  width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700;
+}
+.wizard-body { padding: 2px 14px 12px; animation: fadeUp .25s ease both; }
+
+/* ---------- 教程覆盖层 ---------- */
+.tour-overlay { position: fixed; inset: 0; z-index: 100; }
+.tour-spot {
+  position: fixed; border-radius: 12px; pointer-events: none;
+  box-shadow: 0 0 0 9999px rgba(15, 12, 4, .55), 0 0 0 3px var(--accent);
+  transition: all .35s cubic-bezier(.22,1,.36,1);
+}
+.tour-bubble {
+  position: fixed; width: 330px; z-index: 101;
+  background: var(--bg-panel); border: 1px solid var(--accent-soft);
+  border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-lift);
+  animation: fadeUp .3s ease both;
+}
+.tour-progress { font-size: 11px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+.tour-text { font-size: 13.5px; line-height: 1.65; }
+.tour-launch { margin-top: auto; color: var(--accent); }
+
+/* ---------- 研读页 ---------- */
+.study-layout { display: grid; grid-template-columns: 250px 1fr; gap: 16px; }
+.study-toc { max-height: calc(100vh - 90px); overflow: auto; position: sticky; top: 0; }
+.toc-item {
+  display: flex; justify-content: space-between; gap: 8px; padding: 7px 9px;
+  border-radius: 8px; cursor: pointer; font-size: 13px;
+  transition: background-color .15s ease;
+}
+.toc-item:hover { background: var(--bg-elevated); }
+.toc-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.study-text {
+  white-space: pre-wrap; line-height: 1.85; font-size: 14.5px;
+  max-width: 74ch; margin: 0 auto; min-height: 300px;
+}
