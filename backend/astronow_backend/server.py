@@ -6,6 +6,7 @@ import mimetypes
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from . import __version__
 from .api import charts, library, locations, archives, refs, report, settings as settings_api, parse as parse_api
 
 
@@ -26,7 +27,7 @@ def _fix_mimetypes() -> None:
 
 def create_app() -> FastAPI:
     _fix_mimetypes()
-    app = FastAPI(title="AstroNow Backend", version="0.1.0")
+    app = FastAPI(title="AstroNow Backend", version=__version__)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -39,6 +40,6 @@ def create_app() -> FastAPI:
 
     @app.get("/api/health")
     def health():
-        return {"status": "ok"}
+        return {"status": "ok", "version": __version__}
 
     return app

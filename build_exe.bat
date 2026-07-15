@@ -59,6 +59,7 @@ if exist "dist\AstroNow\userdata" (
 )
 ".venv\Scripts\python.exe" -m PyInstaller --noconfirm --clean --onedir --windowed ^
     --name AstroNow ^
+    --icon "assets\icon.ico" ^
     --paths backend ^
     --add-data "frontend\dist;frontend_dist" ^
     --add-data "backend\astronow_backend\data;astronow_backend\data" ^

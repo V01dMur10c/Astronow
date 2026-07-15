@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { availableLanguages } from "../i18n";
 import { useSettingsStore } from "../stores/settingsStore";
@@ -8,6 +9,11 @@ const DISPLAY_KEYS = ["positions", "houses", "aspects", "dignities", "accidental
 export function SettingsPage() {
   const { t } = useTranslation();
   const { settings, update, toggleDisplay } = useSettingsStore();
+  const [version, setVersion] = useState("");
+  useEffect(() => {
+    void fetch("/api/health").then((r) => r.json())
+      .then((d) => setVersion(d.version ?? "")).catch(() => undefined);
+  }, []);
   if (!settings) return null;
 
   return (
@@ -57,6 +63,9 @@ export function SettingsPage() {
             </label>
           ))}
         </div>
+      </div>
+      <div className="dim" style={{ fontSize: 12, padding: "4px 2px" }}>
+        ✶ AstroNow v{version || "?"} · AGPL-3.0 · kerykeion / Swiss Ephemeris / GeoNames / OpenStreetMap
       </div>
     </div>
   );

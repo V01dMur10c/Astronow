@@ -17,7 +17,8 @@ def client():
 
 class TestHealth:
     def test_health(self, client):
-        assert client.get("/api/health").json() == {"status": "ok"}
+        r = client.get("/api/health").json()
+        assert r["status"] == "ok" and r["version"]
 
 
 class TestParseApi:

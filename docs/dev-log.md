@@ -82,3 +82,14 @@
 - 地图选点三选项卡（Leaflet+OSM 免 key 方案 or 百度/高德 key 配置）
 - 盘轮 SVG 笔记标记；选择性导出开关（F6 完整版）
 - 教程系统实装（TourProvider 已预留）；打包分发（图标/版本号/安装包）
+
+
+## 2026-07-16 会话3：解卦向导 + 教程 + 研读 + v0.9.0 收尾
+
+- 解卦向导（b9fd2ed）：七步古典流程联动实盘数据（workflow 数据在 horary_refs.json）
+- 教程系统实装：TourProvider 聚光遮罩+气泡，12 步默认导览，首启自动播放（display.tour_done 标记）
+- 研读书库：运行时加载用户 PDF（api/library.py，pypdf 提取+缓存+已知书目 TOC+搜索）；书不入库
+- v0.9.0 收尾：版本号统一（pyproject/package.json/__init__/health 接口/设置页页脚）、
+  assets/icon.ico（Pillow 生成，星盘轮+四芒星）、build_exe --icon、scripts/installer.iss（Inno Setup）、
+  docs/roadmap.md（0.10 判断力增强 → 1.0 商业发布门槛 → 1.x 展望）
+- 测试基线：后端 116、前端 11
