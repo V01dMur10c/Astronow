@@ -341,3 +341,65 @@ button:disabled { opacity: .6; cursor: wait; }
 
 /* 表格在窄列内不换行、可横向滚动（英文相位溢出修复） */
 .panel-body table.data { min-width: max-content; }
+
+/* ============================================================
+   动效增强 v3 —— 克制、丝滑、不伤可读性
+   ============================================================ */
+
+/* 面板折叠：grid-rows 0fr↔1fr 平滑高度过渡（展开与收起双向） */
+.panel-body-wrap {
+  display: grid; grid-template-rows: 1fr;
+  transition: grid-template-rows .28s cubic-bezier(.4, 0, .2, 1);
+}
+.board-panel.collapsed .panel-body-wrap { grid-template-rows: 0fr; }
+.panel-body { overflow-x: auto; overflow-y: hidden; min-height: 0; }
+.board-panel .board-head { border-bottom: 1px solid var(--border); transition: border-color .25s ease, background-color .15s ease; }
+.board-panel.collapsed .board-head { border-bottom-color: transparent; }
+.collapse-btn { transition: transform .28s cubic-bezier(.4,0,.2,1), color .15s ease; }
+.board-panel.collapsed .collapse-btn { transform: rotate(0deg); }
+.drag-handle { transition: color .15s ease; }
+.board-head:hover .drag-handle { color: var(--accent); }
+.board-panel { transition: box-shadow .25s ease, outline-color .15s ease, opacity .2s ease; }
+
+/* 页面切换入场（导航切换时重新挂载即触发） */
+@keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.main > * { animation: pageIn .3s cubic-bezier(.22,1,.36,1) both; }
+
+
+/* 选项卡：下划线滑入（transform 驱动，无重排） */
+.tab { position: relative; }
+.tab::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px;
+  background: var(--accent); border-radius: 2px;
+  transform: scaleX(0); transform-origin: center;
+  transition: transform .22s cubic-bezier(.22,1,.36,1);
+}
+.tab.active::after { transform: scaleX(1); }
+.tab.active { border-bottom-color: transparent; }
+
+/* 按钮：更顺滑的按压与悬浮 */
+button { transition: transform .14s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease,
+                     background-color .18s ease, border-color .18s ease, color .15s ease, filter .18s ease; }
+button.ghost:hover { transform: translateY(-1px); }
+button:active { transform: scale(.96); }
+
+/* 徽章悬浮微交互（已有 translateY，补充阴影） */
+.badge { transition: transform .15s ease, box-shadow .15s ease, background-color .2s ease, color .2s ease; }
+.badge.gold:hover { box-shadow: 0 2px 8px var(--ring); }
+
+/* 输入聚焦：柔和放大光晕 */
+input, select, textarea { transition: border-color .18s ease, box-shadow .22s ease, background-color .25s ease; }
+
+/* 表格行：悬浮左移已有，补充渐显下划线感 */
+table.data tbody tr { transition: background-color .16s ease; }
+
+/* 手风琴（向导步骤/宫位释义/参考条目）展开更顺 */
+.wizard-step { transition: border-color .2s ease, box-shadow .2s ease; }
+.wizard-num { transition: transform .2s cubic-bezier(.34,1.56,.64,1); }
+.wizard-step.open .wizard-num { transform: scale(1.12); }
+
+/* 存档/列表项进入 */
+.list-row { transition: background-color .15s ease, transform .15s ease, box-shadow .15s ease; }
+
+/* 教程气泡与聚光已具过渡；补充按钮组淡入 */
+.tour-bubble .row button { animation: none; }

@@ -53,7 +53,7 @@ export function PanelBoard({ items, page = "chart" }: { items: BoardItem[]; page
         const isCollapsed = !!collapsed[id];
         return (
           <div key={id}
-            className={`panel board-panel ${overId === id ? "drag-over" : ""} ${dragId === id ? "dragging" : ""}`}
+            className={`panel board-panel ${isCollapsed ? "collapsed" : ""} ${overId === id ? "drag-over" : ""} ${dragId === id ? "dragging" : ""}`}
             data-tour-id={it.tourId}
             onDragOver={(e) => { e.preventDefault(); setOverId(id); }}
             onDrop={() => drop(id)}>
@@ -69,7 +69,7 @@ export function PanelBoard({ items, page = "chart" }: { items: BoardItem[]; page
                 {isCollapsed ? "▸" : "▾"}
               </button>
             </div>
-            {!isCollapsed && <div className="panel-body">{it.node}</div>}
+            <div className="panel-body-wrap"><div className="panel-body">{it.node}</div></div>
           </div>
         );
       })}
