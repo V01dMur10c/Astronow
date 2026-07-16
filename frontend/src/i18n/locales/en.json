@@ -267,5 +267,9 @@
   "tour.s.save": "Save the chart when ready. Archives are searchable, with save-as for comparisons.",
   "tour.s.report": "Export a report: tick the sections, get a print-ready A4 page in your browser, print to PDF for your client.",
   "tour.s.reference": "The Reference page holds house/planet significations, question guides, timing techniques and the turning calculator — all searchable.",
-  "tour.s.study": "The Study page reads your own book PDFs with chapter navigation and search. Enjoy!"
+  "tour.s.study": "The Study page reads your own book PDFs with chapter navigation and search. Enjoy!",
+  "board.wheel": "Chart Wheel",
+  "settings.layout": "Layout",
+  "settings.resetLayout": "Reset Layout",
+  "settings.layoutHint": "Drag a panel header to reorder; click the arrow or double-click the header to collapse/expand."
 }

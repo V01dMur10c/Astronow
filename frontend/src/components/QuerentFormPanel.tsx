@@ -22,8 +22,7 @@ export function QuerentFormPanel() {
   const guide = data?.guides[form.category];
 
   return (
-    <div className="panel" data-tour-id="panel-form">
-      <h3>{t("form.title")}</h3>
+    <div data-tour-id="panel-form">
       <div className="col">
         <div className="row">
           <div className="field" style={{ flex: 1 }}>

@@ -195,6 +195,7 @@ class Settings(BaseModel):
     map_provider: Literal["baidu", "amap", "google"] = "baidu"
     map_keys: dict[str, str] = {}
     display: dict[str, bool] = {}  # 各信息层开关，如 {"dignities": true, "voc": true}
+    layout: dict = {}              # 面板布局：{ "<page>": {order:[], collapsed:{}} }
     recent_archives: list[str] = []
 
 

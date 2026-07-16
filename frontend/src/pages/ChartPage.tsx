@@ -12,6 +12,7 @@ import {
 } from "../components/tables/ChartTables";
 import { AccidentalsTable } from "../components/tables/AccidentalsTable";
 import { JudgmentWizard } from "../components/JudgmentWizard";
+import { PanelBoard, type BoardItem } from "../components/PanelBoard";
 import { useChartStore } from "../stores/chartStore";
 import { useSettingsStore } from "../stores/settingsStore";
 import { formatIsoShort } from "../utils/format";
@@ -103,49 +104,43 @@ export function ChartPage() {
         )}
       </div>
 
-      {result && display.considerations !== false && <ConsiderationsBanner r={result} />}
-
-      {result && (
-        <div className="chart-layout">
-          <div>
-            <div className="panel wheel-box">
-              <ChartWheel svg={result.svg} />
-            </div>
-            <div className="panel">
-              <div className="row">
-                <span className="badge gold">{result.meta.is_day ? t("chart.dayChart") : t("chart.nightChart")}</span>
-                <span className="badge">{formatIsoShort(result.meta.local_iso)} ({result.meta.tz_str})</span>
-                {display.lunarPhase !== false && result.lunar_phase && (
-                  <span className="badge">{result.lunar_phase.emoji} {result.lunar_phase.name}</span>
-                )}
+      {result && (() => {
+        const hasConsider = result.considerations.length > 0 || !!result.moon_voc?.void;
+        const items: BoardItem[] = [
+          { id: "wheel", tourId: "chart-wheel-panel",
+            title: t("board.wheel"),
+            node: (
+              <div>
+                <ChartWheel svg={result.svg} />
+                <div className="row" style={{ marginTop: 8 }}>
+                  <span className="badge gold">{result.meta.is_day ? t("chart.dayChart") : t("chart.nightChart")}</span>
+                  <span className="badge">{formatIsoShort(result.meta.local_iso)} ({result.meta.tz_str})</span>
+                  {display.lunarPhase !== false && result.lunar_phase && (
+                    <span className="badge">{result.lunar_phase.emoji} {result.lunar_phase.name}</span>
+                  )}
+                </div>
               </div>
-            </div>
-            <QuerentFormPanel />
-            <JudgmentWizard r={result} />
-            <NotesPanel />
-          </div>
-          <div>
-            {display.positions !== false && (
-              <div className="panel"><h3>{t("chart.positions")}</h3><PositionsTable r={result} /></div>
-            )}
-            {display.dignities !== false && (
-              <div className="panel"><h3>{t("chart.dignities")}</h3><DignitiesTable r={result} /></div>
-            )}
-            {display.accidentals !== false && (
-              <div className="panel"><h3>{t("chart.accidentals")}</h3><AccidentalsTable r={result} /></div>
-            )}
-            {display.houses !== false && (
-              <div className="panel"><h3>{t("chart.houses")}</h3><HousesTable r={result} refs={refs} /></div>
-            )}
-            {display.aspects !== false && (
-              <div className="panel"><h3>{t("chart.aspects")}</h3><AspectsTable r={result} /></div>
-            )}
-            {display.receptions && (
-              <div className="panel"><h3>{t("dignity.reception")}</h3><ReceptionsTable r={result} /></div>
-            )}
-          </div>
-        </div>
-      )}
+            ) },
+        ];
+        if (display.considerations !== false && hasConsider)
+          items.push({ id: "considerations", title: `\u26A0 ${t("consider.title")}`, node: <ConsiderationsBanner r={result} /> });
+        items.push({ id: "form", tourId: "panel-form", title: t("form.title"), node: <QuerentFormPanel /> });
+        items.push({ id: "wizard", tourId: "panel-wizard", title: `\uD83E\uDDED ${t("wizard.title")}`, node: <JudgmentWizard r={result} /> });
+        if (display.positions !== false)
+          items.push({ id: "positions", title: t("chart.positions"), node: <PositionsTable r={result} /> });
+        if (display.dignities !== false)
+          items.push({ id: "dignities", tourId: "table-dignities", title: t("chart.dignities"), node: <DignitiesTable r={result} /> });
+        if (display.accidentals !== false)
+          items.push({ id: "accidentals", title: t("chart.accidentals"), node: <AccidentalsTable r={result} /> });
+        if (display.houses !== false)
+          items.push({ id: "houses", title: t("chart.houses"), node: <HousesTable r={result} refs={refs} /> });
+        if (display.aspects !== false)
+          items.push({ id: "aspects", title: t("chart.aspects"), node: <AspectsTable r={result} /> });
+        if (display.receptions)
+          items.push({ id: "receptions", title: t("dignity.reception"), node: <ReceptionsTable r={result} /> });
+        items.push({ id: "notes", tourId: "panel-notes", title: t("notes.title"), node: <NotesPanel /> });
+        return <PanelBoard items={items} page="chart" />;
+      })()}
     </div>
   );
 }

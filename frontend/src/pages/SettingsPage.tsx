@@ -8,7 +8,7 @@ const DISPLAY_KEYS = ["positions", "houses", "aspects", "dignities", "accidental
 
 export function SettingsPage() {
   const { t } = useTranslation();
-  const { settings, update, toggleDisplay } = useSettingsStore();
+  const { settings, update, toggleDisplay, resetLayout } = useSettingsStore();
   const [version, setVersion] = useState("");
   useEffect(() => {
     void fetch("/api/health").then((r) => r.json())
@@ -64,6 +64,12 @@ export function SettingsPage() {
           ))}
         </div>
       </div>
+      <div className="panel">
+        <h3>{t("settings.layout")}</h3>
+        <div className="dim" style={{ fontSize: 12.5, marginBottom: 10 }}>{t("settings.layoutHint")}</div>
+        <button className="ghost" onClick={() => void resetLayout()}>↺ {t("settings.resetLayout")}</button>
+      </div>
+
       <div className="dim" style={{ fontSize: 12, padding: "4px 2px" }}>
         ✶ AstroNow v{version || "?"} · AGPL-3.0 · kerykeion / Swiss Ephemeris / GeoNames / OpenStreetMap
       </div>

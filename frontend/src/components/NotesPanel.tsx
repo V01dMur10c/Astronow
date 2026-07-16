@@ -28,8 +28,7 @@ export function NotesPanel() {
   };
 
   return (
-    <div className="panel" data-tour-id="panel-notes">
-      <h3>{t("notes.title")}</h3>
+    <div data-tour-id="panel-notes">
       <div className="row" style={{ marginBottom: 8 }}>
         <select value={targetType} onChange={(e) => {
           const v = e.target.value as Note["target_type"];

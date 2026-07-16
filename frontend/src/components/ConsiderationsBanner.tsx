@@ -8,8 +8,7 @@ export function ConsiderationsBanner({ r }: { r: ChartResult }) {
   const voc = r.moon_voc;
   if (r.considerations.length === 0 && !(voc && voc.void)) return null;
   return (
-    <div className="panel considerations" data-tour-id="panel-considerations">
-      <h3>⚠ {t("consider.title")}</h3>
+    <div className="considerations-body" data-tour-id="panel-considerations">
       <div className="row" style={{ gap: 6 }}>
         {r.considerations.map((k) => (
           <span key={k} className="badge warn">{t(`consider.${k}`)}</span>

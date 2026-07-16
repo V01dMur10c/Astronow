@@ -267,5 +267,9 @@
   "tour.s.save": "满意后保存星盘。存档可搜索、可另存对照。",
   "tour.s.report": "导出报告：勾选内容后在浏览器打开排版好的 A4 页面，打印即可另存为 PDF 交给客户。",
   "tour.s.reference": "“参考”页收录宫位/行星征象、分类问题判法、应期技法与转宫计算器，全部可搜索。",
-  "tour.s.study": "“研读”页可以载入你自己的书籍 PDF，按章节阅读并全文搜索。祝使用愉快！"
+  "tour.s.study": "“研读”页可以载入你自己的书籍 PDF，按章节阅读并全文搜索。祝使用愉快！",
+  "board.wheel": "星盘",
+  "settings.layout": "界面布局",
+  "settings.resetLayout": "重置布局",
+  "settings.layoutHint": "拖动面板标题可重排，点击标题右侧箭头或双击标题可折叠/展开。"
 }

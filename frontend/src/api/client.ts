@@ -54,7 +54,9 @@ export interface Settings {
   language: string; theme: "dark" | "light"; house_system: string;
   point_set: "classical" | "modern";
   map_provider: string; map_keys: Record<string, string>;
-  display: Record<string, boolean>; recent_archives: string[];
+  display: Record<string, boolean>;
+  layout?: Record<string, { order?: string[]; collapsed?: Record<string, boolean> }>;
+  recent_archives: string[];
 }
 export interface SavedLocation { id: string; name: string; lng: number; lat: number; tz_str: string }
 export interface City { name: string; name_zh: string; country: string; lng: number; lat: number; tz_str: string }

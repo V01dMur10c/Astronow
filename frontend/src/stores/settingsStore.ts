@@ -14,6 +14,8 @@ interface SettingsState {
   load: () => Promise<void>;
   update: (patch: Partial<Settings>) => Promise<void>;
   toggleDisplay: (key: string) => Promise<void>;
+  saveLayout: (page: string, val: { order: string[]; collapsed: Record<string, boolean> }) => Promise<void>;
+  resetLayout: () => Promise<void>;
 }
 
 export const useSettingsStore = create<SettingsState>((set, get) => ({
@@ -42,5 +44,16 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     const cur = get().settings;
     if (!cur) return;
     await get().update({ display: { ...cur.display, [key]: !cur.display[key] } });
+  },
+
+  saveLayout: async (page, val) => {
+    const cur = get().settings;
+    if (!cur) return;
+    await get().update({ layout: { ...(cur.layout ?? {}), [page]: val } });
+  },
+
+  resetLayout: async () => {
+    if (!get().settings) return;
+    await get().update({ layout: {} });
   },
 }));
