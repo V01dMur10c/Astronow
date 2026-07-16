@@ -43,10 +43,8 @@ if errorlevel 1 ( echo pip install failed & goto :fail )
 
 echo [2/4] Frontend build...
 cd frontend
-if not exist "node_modules" (
-    call npm install --no-audit --no-fund >> "%LOG%" 2>&1
-    if errorlevel 1 ( cd .. & echo npm install failed & goto :fail )
-)
+call npm install --no-audit --no-fund >> "%LOG%" 2>&1
+if errorlevel 1 ( cd .. & echo npm install failed & goto :fail )
 call npm run build >> "%LOG%" 2>&1
 if errorlevel 1 ( cd .. & echo frontend build failed & goto :fail )
 cd ..
