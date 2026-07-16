@@ -55,7 +55,7 @@ export interface Settings {
   point_set: "classical" | "modern";
   map_provider: string; map_keys: Record<string, string>;
   display: Record<string, boolean>;
-  layout?: Record<string, { order?: string[]; collapsed?: Record<string, boolean> }>;
+  layout?: Record<string, { order?: string[]; collapsed?: Record<string, boolean>; widths?: Record<string, number> }>;
   recent_archives: string[];
 }
 export interface SavedLocation { id: string; name: string; lng: number; lat: number; tz_str: string }

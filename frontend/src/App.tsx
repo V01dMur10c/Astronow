@@ -7,6 +7,7 @@ import { ReferencePage } from "./pages/ReferencePage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { StudyPage } from "./pages/StudyPage";
 import { useSettingsStore } from "./stores/settingsStore";
+import { useUiStore } from "./stores/uiStore";
 
 type Page = "chart" | "archive" | "reference" | "study" | "settings";
 
@@ -18,8 +19,10 @@ function Shell() {
   const tour = useTour();
   const autoStarted = useRef(false);
 
+  const setGotoStudy = useUiStore((s) => s.setGotoStudy);
   useEffect(() => { void load(); }, [load]);
   useEffect(() => { tour.setPageHandler((p) => setPage(p as Page)); }, [tour]);
+  useEffect(() => { setGotoStudy(() => setPage("study")); }, [setGotoStudy]);
 
   // 首次启动自动播放教程（完成/跳过后持久化标记）
   useEffect(() => {

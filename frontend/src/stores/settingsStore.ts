@@ -14,7 +14,7 @@ interface SettingsState {
   load: () => Promise<void>;
   update: (patch: Partial<Settings>) => Promise<void>;
   toggleDisplay: (key: string) => Promise<void>;
-  saveLayout: (page: string, val: { order: string[]; collapsed: Record<string, boolean> }) => Promise<void>;
+  saveLayout: (page: string, val: { order: string[]; collapsed: Record<string, boolean>; widths?: Record<string, number> }) => Promise<void>;
   resetLayout: () => Promise<void>;
 }
 

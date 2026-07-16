@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useUiStore } from "../stores/uiStore";
 
 interface TocItem { title: string; page: number }
 interface Status { loaded: boolean; hint?: string; title?: string; pages?: number; toc?: TocItem[] }
@@ -16,10 +17,21 @@ export function StudyPage() {
   const [hits, setHits] = useState<Hit[] | null>(null);
   const [err, setErr] = useState("");
 
+  const consumeStudy = useUiStore((s) => s.consumeStudy);
+  const studyJump = useUiStore((s) => s.studyJump);
+
   const refresh = useCallback(() => {
     void fetch("/api/library/status").then((r) => r.json()).then(setSt).catch(() => setSt(null));
   }, []);
   useEffect(refresh, [refresh]);
+
+  // 教科书跳转请求：载入后跳到目标页
+  useEffect(() => {
+    if (st?.loaded && studyJump !== null) {
+      const p = consumeStudy();
+      if (p !== null) setPage(Math.min(st.pages ?? 1, Math.max(1, p)));
+    }
+  }, [st, studyJump, consumeStudy]);
 
   useEffect(() => {
     if (!st?.loaded) return;

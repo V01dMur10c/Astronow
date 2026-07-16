@@ -92,8 +92,8 @@ export function AspectsTable({ r }: { r: ChartResult }) {
             <td><span className="glyph">{ASPECT_GLYPHS[a.aspect] ?? ""}</span>{t(`aspect.${a.aspect}`)}</td>
             <td><span className="glyph">{P(a.p2)}</span>{t(`planet.${a.p2}`)}</td>
             <td className="dim">{a.orbit.toFixed(2)}°</td>
-            <td>{a.applying === true ? <span className="badge gold">{t("chart.applying")}</span>
-              : a.applying === false ? <span className="badge">{t("chart.separating")}</span> : null}</td>
+            <td>{a.applying === true ? <span className="badge gold" title={t("gloss.applying")}>{t("chart.applying")}</span>
+              : a.applying === false ? <span className="badge" title={t("gloss.separating")}>{t("chart.separating")}</span> : null}</td>
           </tr>
         ))}
       </tbody>
@@ -112,7 +112,7 @@ export function DignitiesTable({ r }: { r: ChartResult }) {
     <div data-tour-id="table-dignities">
       <table className="data">
         <thead><tr>
-          <th></th>{cols.map(([k, key]) => <th key={k}>{t(key)}</th>)}<th>{t("dignity.score")}</th>
+          <th></th>{cols.map(([k, key]) => <th key={k} title={t(`gloss.${k}`)}>{t(key)}</th>)}<th>{t("dignity.score")}</th>
         </tr></thead>
         <tbody>
           {r.dignities.map((d) => (
@@ -145,7 +145,7 @@ export function ReceptionsTable({ r }: { r: ChartResult }) {
         {r.receptions.map((x, i) => (
           <tr key={i}>
             <td><span className="glyph">{P(x.receiver)}</span>{t(`planet.${x.receiver}`)}</td>
-            <td>{t("dignity.reception")} ({t(`dignity.${x.dignity}`)})</td>
+            <td title={t(`gloss.${x.dignity}`)}>{t("dignity.reception")} ({t(`dignity.${x.dignity}`)})</td>
             <td><span className="glyph">{P(x.received)}</span>{t(`planet.${x.received}`)}</td>
             <td>{x.mutual && <span className="badge gold">{t("dignity.mutual_reception")}</span>}</td>
           </tr>

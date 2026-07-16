@@ -22,7 +22,7 @@ export function accLabel(t: (k: string) => string, item: AccidentalItem): string
 }
 
 export function AccidentalsTable({ r }: { r: ChartResult }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   return (
     <table className="data" data-tour-id="table-accidentals">
       <thead><tr><th></th><th>{t("acc.states")}</th><th>{t("dignity.score")}</th></tr></thead>
@@ -36,7 +36,7 @@ export function AccidentalsTable({ r }: { r: ChartResult }) {
             <td>
               <div className="row" style={{ gap: 5 }}>
                 {row.items.map((it, i) => (
-                  <span key={i} className="badge" title={String(it.score)}
+                  <span key={i} className="badge" title={i18n.exists(`gloss.${it.key}`) ? t(`gloss.${it.key}`) : String(it.score)}
                     style={{ color: it.score > 0 ? "var(--ok)" : it.score < 0 ? "var(--danger)" : undefined }}>
                     {accLabel(t, it)} {it.score > 0 ? `+${it.score}` : it.score}
                   </span>
