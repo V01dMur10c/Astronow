@@ -68,6 +68,39 @@ def _house_to_int(value) -> int | None:
     return _HOUSE_NAMES.get(str(value))
 
 
+
+# kerykeion CN 翻译简繁混杂：将其用到的繁体字归一化为简体（有限字表，覆盖其词汇）
+_TRAD2SIMP = str.maketrans({
+    "點": "点", "陽": "阳", "熱": "热", "東": "东", "殘": "残", "經": "经", "緯": "纬",
+    "視": "视", "財": "财", "風": "风", "黃": "黄", "宮": "宫", "帶": "带", "陰": "阴",
+    "節": "节", "區": "区", "劃": "划", "衝": "冲", "彙": "汇", "產": "产", "數": "数",
+    "義": "义", "與": "与", "個": "个", "們": "们", "時": "时", "體": "体", "軸": "轴",
+    "歲": "岁", "運": "运", "當": "当", "萬": "万", "後": "后", "來": "来", "門": "门",
+})
+
+
+def _remove_group(svg: str, node: str) -> str:
+    """删除 <g kr:node='NODE'>…</g>（含嵌套 g，按平衡标签匹配）。"""
+    marker = f"kr:node=\'{node}\'"
+    idx = svg.find(marker)
+    if idx < 0:
+        return svg
+    start = svg.rfind("<g", 0, idx)
+    if start < 0:
+        return svg
+    depth, i, n = 0, start, len(svg)
+    while i < n:
+        if svg.startswith("<g", i):
+            depth += 1; i += 2
+        elif svg.startswith("</g>", i):
+            depth -= 1; i += 4
+            if depth == 0:
+                return svg[:start] + svg[i:]
+        else:
+            i += 1
+    return svg
+
+
 def compute_chart(inp: ChartInput) -> ChartResult:
     from kerykeion import AstrologicalSubjectFactory, ChartDataFactory, ChartDrawer
 
@@ -89,6 +122,10 @@ def compute_chart(inp: ChartInput) -> ChartResult:
     ).generate_svg_string()
     # 去掉 SVG <title>：浏览器会将其显示为无用的悬停 tooltip
     svg = re.sub(r"<title>.*?</title>", "", svg, flags=re.S)
+    # 移除左上角图名信息块（我们在界面另有元信息展示）
+    svg = _remove_group(svg, "Top_Left_Text")
+    # 繁体→简体归一化
+    svg = svg.translate(_TRAD2SIMP)
 
     # ---- 位置 ----
     positions: list[PointPosition] = []

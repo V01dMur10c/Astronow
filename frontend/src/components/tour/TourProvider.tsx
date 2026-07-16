@@ -117,5 +117,4 @@ export const DEFAULT_TOUR: TourStep[] = [
   { tourId: "btn-save-archive", textKey: "tour.s.save" },
   { tourId: "btn-export-report", textKey: "tour.s.report" },
   { tourId: "nav-reference", textKey: "tour.s.reference" },
-  { tourId: "nav-study", textKey: "tour.s.study" },
 ];

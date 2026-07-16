@@ -313,5 +313,19 @@
   "element.water": "Water",
   "quality.cardinal": "Cardinal",
   "quality.fixed": "Fixed",
-  "quality.mutable": "Mutable"
+  "quality.mutable": "Mutable",
+  "refs.tab.dignities": "Dignity Table",
+  "refs.tab.aspects": "Aspects",
+  "refs.orb": "Orb",
+  "refs.dt.sign": "Sign",
+  "refs.dt.tripDay": "Triplicity (day)",
+  "refs.dt.tripNight": "Triplicity (night)",
+  "refs.dt.note": "Essential dignities: domicile / exaltation / triplicity (Dorothean) / term (Egyptian, number = upper bound) / face (Chaldean decan) / detriment / fall. Traditional public-domain material.",
+  "refs.ar.aspect": "Aspect",
+  "refs.ar.angle": "Angle",
+  "refs.ar.orb": "Classical orb",
+  "refs.ar.nature": "Nature",
+  "refs.nature.variable": "Variable",
+  "refs.nature.benefic": "Benefic",
+  "refs.nature.malefic": "Malefic"
 }

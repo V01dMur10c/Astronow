@@ -433,26 +433,4 @@ table.data tbody tr { transition: background-color .16s ease; }
 .board-panel:hover .resize-handle::after { opacity: 1; }
 .resize-handle:hover::after { background: var(--accent); }
 
-/* 悬停气泡内的快捷键提示 */
-.wheel-tooltip .tt-key {
-  margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--border);
-  font-size: 11px; color: var(--accent);
-}
 
-/* 符号详情浮窗（非阻塞，可拖拽） */
-.symbol-detail {
-  position: fixed; z-index: 60; width: 320px; max-height: 70vh; overflow: auto;
-  background: var(--bg-panel); border: 1px solid var(--accent-soft);
-  border-radius: 14px; box-shadow: var(--shadow-lift);
-  animation: fadeUp .22s cubic-bezier(.22,1,.36,1) both;
-}
-.sd-head {
-  display: flex; align-items: center; gap: 8px; cursor: grab; user-select: none;
-  padding: 11px 14px; border-bottom: 1px solid var(--border);
-}
-.sd-head:active { cursor: grabbing; }
-.sd-title { flex: 1; font-weight: 700; color: var(--accent); }
-.sd-x { background: none; border: none; color: var(--text-dim); padding: 2px 6px; }
-.sd-x:hover { color: var(--danger); }
-.sd-body { padding: 12px 14px; }
-.sd-book { margin-top: 12px; width: 100%; }

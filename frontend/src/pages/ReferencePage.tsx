@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { PLANET_GLYPHS } from "../utils/format";
+import { PLANET_GLYPHS, SIGN_GLYPHS } from "../utils/format";
 
 /** 全量参考数据（/api/refs），结构见 backend data/horary_refs.json。 */
 interface RefEntry { pages: number[]; significations: string[]; body: string; notes: string[]; qualities?: string }
@@ -12,9 +12,18 @@ interface AllRefs {
   turning: { pages: number[]; rules: string[] };
   guides: Record<string, Guide>;
   timing: Guide;
+  dignity_table: DignityRow[];
+  aspects_ref: AspectRef[];
 }
+interface DignityRow {
+  sign: string; domicile: string; exaltation: string | null;
+  triplicity_day: string; triplicity_night: string;
+  terms: { planet: string; upto: number }[]; faces: string[];
+  detriment: string; fall: string;
+}
+interface AspectRef { key: string; angle: number; orb: number; nature: string }
 
-type Tab = "houses" | "planets" | "guides" | "timing" | "turning";
+type Tab = "houses" | "planets" | "dignities" | "aspects" | "guides" | "timing" | "turning";
 const GUIDE_ORDER = ["lost", "marriage", "career", "lawsuit", "illness", "wealth",
   "pregnancy", "property", "education", "travel", "truth"];
 const PLANET_ORDER = ["saturn", "jupiter", "mars", "sun", "venus", "mercury", "moon"];
@@ -124,7 +133,7 @@ export function ReferencePage() {
       <div className="panel">
         <h3>{t("refs.title")}</h3>
         <div className="tabs">
-          {(["houses", "planets", "guides", "timing", "turning"] as Tab[]).map((k) => (
+          {(["houses", "planets", "dignities", "aspects", "guides", "timing", "turning"] as Tab[]).map((k) => (
             <button key={k} className={`tab ${tab === k ? "active" : ""}`}
               onClick={() => { setTab(k); setOpen(null); }} data-tour-id={`refs-tab-${k}`}>
               {t(`refs.tab.${k}`)}
@@ -167,6 +176,50 @@ export function ReferencePage() {
             </ol>
             <Source refs={refs} pages={refs.timing.pages} />
           </div>
+        )}
+        {tab === "dignities" && (
+          <div className="panel-body" style={{ overflowX: "auto", padding: 0 }}>
+            <table className="data" style={{ minWidth: "max-content" }}>
+              <thead><tr>
+                <th>{t("refs.dt.sign")}</th><th>{t("dignity.domicile")}</th><th>{t("dignity.exaltation")}</th>
+                <th>{t("refs.dt.tripDay")}</th><th>{t("refs.dt.tripNight")}</th>
+                <th>{t("dignity.detriment")}</th><th>{t("dignity.fall")}</th>
+                <th>{t("dignity.term")}</th><th>{t("dignity.face")}</th>
+              </tr></thead>
+              <tbody>
+                {refs.dignity_table.map((row) => (
+                  <tr key={row.sign}>
+                    <td style={{ whiteSpace: "nowrap" }}>{SIGN_GLYPHS[row.sign]} {t(`sign.${row.sign}`)}</td>
+                    <td>{PLANET_GLYPHS[row.domicile]}</td>
+                    <td>{row.exaltation ? PLANET_GLYPHS[row.exaltation] : "—"}</td>
+                    <td>{PLANET_GLYPHS[row.triplicity_day]}</td>
+                    <td>{PLANET_GLYPHS[row.triplicity_night]}</td>
+                    <td>{PLANET_GLYPHS[row.detriment]}</td>
+                    <td>{row.fall ? PLANET_GLYPHS[row.fall] : "—"}</td>
+                    <td style={{ whiteSpace: "nowrap" }}>{row.terms.map((tm) => `${PLANET_GLYPHS[tm.planet]}${tm.upto}`).join(" ")}</td>
+                    <td style={{ whiteSpace: "nowrap" }}>{row.faces.map((f) => PLANET_GLYPHS[f]).join(" ")}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div className="dim" style={{ fontSize: 11.5, padding: "8px 4px" }}>{t("refs.dt.note")}</div>
+          </div>
+        )}
+        {tab === "aspects" && (
+          <table className="data">
+            <thead><tr><th>{t("refs.ar.aspect")}</th><th>{t("refs.ar.angle")}</th>
+              <th>{t("refs.ar.orb")}</th><th>{t("refs.ar.nature")}</th></tr></thead>
+            <tbody>
+              {refs.aspects_ref.map((a) => (
+                <tr key={a.key}>
+                  <td>{t(`aspect.${a.key}`)}</td>
+                  <td>{a.angle}°</td>
+                  <td>{a.orb}°</td>
+                  <td>{t(`refs.nature.${a.nature}`)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         )}
         {tab === "turning" && <TurningCalc refs={refs} />}
         <div className="dim" style={{ fontSize: 11.5, marginTop: 8 }}>{refs.source.note}</div>

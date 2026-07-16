@@ -6,6 +6,7 @@ export interface BoardItem {
   title: ReactNode;
   node: ReactNode;
   tourId?: string;
+  defaultWidth?: number;
 }
 
 const SNAP = [25, 33.33, 50, 66.67, 100];
@@ -59,10 +60,10 @@ export function PanelBoard({ items, page = "chart" }: { items: BoardItem[]; page
     e.stopPropagation();
     (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
     resize.current = {
-      id, startX: e.clientX, startW: widths[id] ?? 50,
+      id, startX: e.clientX, startW: widths[id] ?? (byId.get(id)?.defaultWidth ?? 50),
       boardW: boardRef.current?.clientWidth ?? 1,
     };
-    setLive({ id, w: widths[id] ?? 50 });
+    setLive({ id, w: widths[id] ?? (byId.get(id)?.defaultWidth ?? 50) });
   };
   const onResizeMove = (e: React.PointerEvent) => {
     const rz = resize.current;
@@ -83,7 +84,7 @@ export function PanelBoard({ items, page = "chart" }: { items: BoardItem[]; page
         const it = byId.get(id);
         if (!it) return null;
         const isCollapsed = !!collapsed[id];
-        const w = live?.id === id ? live.w : (widths[id] ?? 50);
+        const w = live?.id === id ? live.w : (widths[id] ?? it.defaultWidth ?? 50);
         return (
           <div key={id}
             className={`panel board-panel ${isCollapsed ? "collapsed" : ""} ${overId === id ? "drag-over" : ""} ${dragId === id ? "dragging" : ""} ${live?.id === id ? "resizing" : ""}`}

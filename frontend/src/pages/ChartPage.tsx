@@ -107,7 +107,7 @@ export function ChartPage() {
       {result && (() => {
         const hasConsider = result.considerations.length > 0 || !!result.moon_voc?.void;
         const items: BoardItem[] = [
-          { id: "wheel", tourId: "chart-wheel-panel",
+          { id: "wheel", tourId: "chart-wheel-panel", defaultWidth: 100,
             title: t("board.wheel"),
             node: (
               <div>

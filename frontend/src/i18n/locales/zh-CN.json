@@ -313,5 +313,19 @@
   "element.water": "水象",
   "quality.cardinal": "基本",
   "quality.fixed": "固定",
-  "quality.mutable": "变动"
+  "quality.mutable": "变动",
+  "refs.tab.dignities": "尊贵表",
+  "refs.tab.aspects": "相位表",
+  "refs.orb": "容许度",
+  "refs.dt.sign": "星座",
+  "refs.dt.tripDay": "三分(昼)",
+  "refs.dt.tripNight": "三分(夜)",
+  "refs.dt.note": "必然尊贵表：庙/旺/三分(Dorothean)/界(埃及界,数字为上界度数)/面(迦勒底十度)/陷/落。属传统公共领域资料。",
+  "refs.ar.aspect": "相位",
+  "refs.ar.angle": "角度",
+  "refs.ar.orb": "古典容许度",
+  "refs.ar.nature": "性质",
+  "refs.nature.variable": "视情况",
+  "refs.nature.benefic": "吉",
+  "refs.nature.malefic": "凶"
 }

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PLANET_GLYPHS, SIGN_GLYPHS, formatSignDeg } from "../utils/format";
-import { SymbolDetail, type SymbolRef } from "./SymbolDetail";
 
 const MIN = 0.5, MAX = 8;
 const clamp = (v: number) => Math.min(MAX, Math.max(MIN, v));
@@ -16,42 +15,22 @@ const HOUSE_SLUG: Record<string, number> = {
   Eleventh_House: 11, Twelfth_House: 12,
 };
 
-interface RefEntry { significations: string[]; qualities?: string; body?: string; notes?: string[] }
+interface RefEntry { significations: string[]; qualities?: string }
 interface WheelRefs { houses: Record<string, RefEntry>; planets: Record<string, RefEntry> }
 
 let refsCache: Promise<WheelRefs | null> | null = null;
-function loadRefs(): Promise<WheelRefs | null> {
-  refsCache ??= fetch("/api/refs").then((r) => r.json()).catch(() => null);
-  return refsCache;
-}
+const loadRefs = () => (refsCache ??= fetch("/api/refs").then((r) => r.json()).catch(() => null));
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-/** 星盘视口：缩放/平移 + 符号悬停高亮与释义气泡 + 空格呼出详情。 */
+/** 星盘视口：缩放/平移 + 符号悬停高亮与释义气泡。 */
 export function ChartWheel({ svg }: { svg: string }) {
   const { t } = useTranslation();
   const box = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   const tip = useRef<HTMLDivElement>(null);
   const [T, setT] = useState({ s: 1, x: 0, y: 0 });
-  const [refsData, setRefsData] = useState<WheelRefs | null>(null);
-  const [detail, setDetail] = useState<SymbolRef | null>(null);
-  const hoverSym = useRef<SymbolRef | null>(null);
   const drag = useRef<{ px: number; py: number; x: number; y: number } | null>(null);
-
-  useEffect(() => { void loadRefs().then(setRefsData); }, []);
-
-  // 空格：若正悬停某符号，呼出详情浮窗（不阻塞其他操作）
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.code === "Space" && hoverSym.current) {
-        e.preventDefault();
-        setDetail(hoverSym.current);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
 
   useEffect(() => {
     const el = box.current;
@@ -99,8 +78,7 @@ export function ChartWheel({ svg }: { svg: string }) {
     let refs: WheelRefs | null = null;
     void loadRefs().then((r) => (refs = r));
 
-    const hint = `<div class="tt-key">${esc(t("wheel.hintKey"))}</div>`;
-    const show = (html: string) => { tipEl.innerHTML = html + hint; tipEl.style.opacity = "1"; };
+    const show = (html: string) => { tipEl.innerHTML = html; tipEl.style.opacity = "1"; };
     const hide = () => { tipEl.style.opacity = "0"; };
     const move = (e: MouseEvent) => {
       const rect = boxEl.getBoundingClientRect();
@@ -110,13 +88,12 @@ export function ChartWheel({ svg }: { svg: string }) {
     };
     const teaser = (e?: RefEntry, n = 2) =>
       e ? `<div class="tt-info">${esc(e.significations.slice(0, n).join("；"))}…</div>` : "";
-
-    const wire = (el: Element, html: () => string, sym?: SymbolRef) => {
+    const wire = (el: Element, html: () => string) => {
       const g = el as SVGGElement;
       g.classList.add("kr-hot");
-      g.addEventListener("mouseenter", (ev) => { hoverSym.current = sym ?? null; show(html()); move(ev as MouseEvent); });
+      g.addEventListener("mouseenter", (ev) => { show(html()); move(ev as MouseEvent); });
       g.addEventListener("mousemove", move);
-      g.addEventListener("mouseleave", () => { hoverSym.current = null; hide(); });
+      g.addEventListener("mouseleave", hide);
     };
 
     for (const g of Array.from(root.querySelectorAll("g"))) {
@@ -130,9 +107,7 @@ export function ChartWheel({ svg }: { svg: string }) {
           <div class="tt-title">${PLANET_GLYPHS[key] ?? ""} ${esc(t(`planet.${key}`))}</div>
           <div>${SIGN_GLYPHS[sign] ?? ""} ${esc(t(`sign.${sign}`))} ${formatSignDeg(deg)}${houseN ? ` · ${esc(t(`house.${houseN}`))}` : ""}</div>
           ${refs?.planets[key]?.qualities ? `<div class="tt-info">${esc(refs.planets[key].qualities!)}</div>` : ""}
-          ${teaser(refs?.planets[key])}`,
-          ["sun","moon","mercury","venus","mars","jupiter","saturn","uranus","neptune","pluto"].includes(key)
-            ? { kind: "planet", key } : undefined);
+          ${teaser(refs?.planets[key])}`);
       } else if (node === "Cusp") {
         const houseN = HOUSE_SLUG[g.getAttribute("kr:slug") ?? ""];
         const sign = SIGN_ABBR[g.getAttribute("kr:sing") ?? ""] ?? "";
@@ -141,8 +116,7 @@ export function ChartWheel({ svg }: { svg: string }) {
         wire(g, () => `
           <div class="tt-title">${esc(t(`house.${houseN}`))}</div>
           <div>${esc(t("house.cusp"))}: ${SIGN_GLYPHS[sign] ?? ""} ${esc(t(`sign.${sign}`))} ${formatSignDeg(deg)}</div>
-          ${teaser(refs?.houses[String(houseN)], 3)}`,
-          { kind: "house", key: String(houseN) });
+          ${teaser(refs?.houses[String(houseN)], 3)}`);
       } else if (node === "Aspect") {
         const from = (g.getAttribute("kr:from") ?? "").toLowerCase();
         const to = (g.getAttribute("kr:to") ?? "").toLowerCase();
@@ -151,8 +125,7 @@ export function ChartWheel({ svg }: { svg: string }) {
         wire(g, () => `
           <div class="tt-title">${esc(t(`aspect.${name}`))}</div>
           <div>${PLANET_GLYPHS[from] ?? ""} ${esc(t(`planet.${from}`))} — ${PLANET_GLYPHS[to] ?? ""} ${esc(t(`planet.${to}`))}</div>
-          ${orb ? `<div class="tt-info">${esc(t("chart.aspects"))}: ${parseFloat(orb).toFixed(2)}°</div>` : ""}`,
-          { kind: "aspect", key: name });
+          ${orb ? `<div class="tt-info">${esc(t("refs.orb"))}: ${parseFloat(orb).toFixed(2)}°</div>` : ""}`);
       } else if (node === "Zodiac") {
         for (const u of Array.from(g.querySelectorAll("use"))) {
           const href = u.getAttribute("xlink:href") ?? u.getAttribute("href") ?? "";
@@ -160,8 +133,7 @@ export function ChartWheel({ svg }: { svg: string }) {
           if (!sign) continue;
           const parent = u.parentElement as Element | null;
           if (!parent) continue;
-          wire(parent, () => `<div class="tt-title">${SIGN_GLYPHS[sign]} ${esc(t(`sign.${sign}`))}</div>`,
-            { kind: "sign", key: sign });
+          wire(parent, () => `<div class="tt-title">${SIGN_GLYPHS[sign]} ${esc(t(`sign.${sign}`))}</div>`);
         }
       }
     }
@@ -169,22 +141,14 @@ export function ChartWheel({ svg }: { svg: string }) {
   }, [svg, t]);
 
   return (
-    <div
-      ref={box}
+    <div ref={box}
       className={`wheel-viewport ${drag.current ? "dragging" : ""}`}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={endDrag}
-      onPointerLeave={endDrag}
-      onDoubleClick={reset}
-      data-tour-id="chart-wheel"
-    >
-      <div
-        ref={inner}
-        className="wheel-inner"
+      onPointerDown={onPointerDown} onPointerMove={onPointerMove}
+      onPointerUp={endDrag} onPointerLeave={endDrag} onDoubleClick={reset}
+      data-tour-id="chart-wheel">
+      <div ref={inner} className="wheel-inner"
         style={{ transform: `translate(${T.x}px, ${T.y}px) scale(${T.s})` }}
-        dangerouslySetInnerHTML={{ __html: svg }}
-      />
+        dangerouslySetInnerHTML={{ __html: svg }} />
       <div ref={tip} className="wheel-tooltip" />
       <div className="wheel-controls">
         <button className="zbtn" onClick={() => zoomBy(1.25)} title="Zoom in">+</button>
@@ -192,7 +156,6 @@ export function ChartWheel({ svg }: { svg: string }) {
         <button className="zbtn" onClick={reset} title="Reset">⌂</button>
         <span className="zoom-badge">{Math.round(T.s * 100)}%</span>
       </div>
-      {detail && <SymbolDetail symbol={detail} refs={refsData} onClose={() => setDetail(null)} />}
     </div>
   );
 }
