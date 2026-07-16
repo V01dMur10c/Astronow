@@ -93,3 +93,20 @@
   assets/icon.ico（Pillow 生成，星盘轮+四芒星）、build_exe --icon、scripts/installer.iss（Inno Setup）、
   docs/roadmap.md（0.10 判断力增强 → 1.0 商业发布门槛 → 1.x 展望）
 - 测试基线：后端 116、前端 11
+
+## 2026-07-16 会话4：开源发布物料
+
+- LICENSE：AGPL-3.0（标准 FSF 文本，AGPL 项目必备；kerykeion 亦 AGPL）
+- README.md 全量重写：中英双语、徽章(release/downloads/CI/license/platform/stars 等)、
+  功能亮点、下载即用、build、tech stack、贡献、License、Star 号召、截图占位
+- .github/workflows/ci.yml：ubuntu 上后端 pytest + 前端 tsc/build/vitest
+- .github/workflows/release.yml：windows-latest 上 PyInstaller 打包 → AstroNow-windows.zip →
+  推 tag(v*) 自动发布 GitHub Release（exe 由 CI 在 Windows 构建，Linux 无法交叉编译）
+- CONTRIBUTING.md：加语言只需一个 JSON；参考数据只放公共领域/凝练要点，不放版权原文
+- 第三方参考仓库(kerykeion-main/Morinus)与书 PDF 一直被 .gitignore 排除，不会推送
+
+### 推送到 GitHub（用户操作）
+- cd D:\code\astronow
+- git remote add origin https://github.com/V01dMur10c/Astronow.git
+- git push -u origin main  （远端为空仓库；若已有初始提交则 git push -f）
+- 发布 exe：git tag v0.9.0 && git push origin v0.9.0 → release.yml 自动构建并发布
